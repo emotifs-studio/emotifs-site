@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Emotifs: ambient worlds for sleep, focus and quiet</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Emotifs makes long, slow ambient videos with original music. Fall asleep under an aurora, work beside flowers in glitch art, or read on a night train.">
+<link rel="canonical" href="https://emotifs.com/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://emotifs.com/">
+<meta property="og:title" content="Emotifs: ambient worlds for sleep, focus and quiet">
+<meta property="og:description" content="Long, slow ambient videos with original music.">
+<meta property="og:image" content="https://emotifs.com/emotifs/train.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0d1c">
+<link rel="icon" href="emotifs/icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Italiana;src:url(emotifs/italiana.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Jost;src:url(emotifs/jost.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{color-scheme:dark;--ivory:#fbf6eb;--mist:#cfcbc2;--night:#0a0d1c;--dusk:#2b3668;--gut:clamp(20px,4vw,56px)}
+*{box-sizing:border-box;margin:0;min-width:0}
+body{background:var(--night);color:var(--ivory);font:18px/1.55 Jost,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--ivory);outline-offset:6px;border-radius:2px}
+svg .mark{fill:none;stroke:currentColor;stroke-width:5.6;stroke-linecap:round;stroke-linejoin:round}
+
+.stage{position:relative;height:100vh;height:100svh;min-height:540px;overflow:hidden;background:radial-gradient(80% 70% at 50% 45%,var(--dusk),var(--night));touch-action:pan-y}
+.film{position:absolute;inset:0;clip-path:circle(var(--r,0px) at var(--x,50%) var(--y,42%))}
+.film video{width:100%;height:100%;object-fit:cover;display:block}
+.film::after{content:"";position:absolute;inset:0;background:radial-gradient(65% 42% at 50% 45%,rgba(6,8,18,.62),transparent),linear-gradient(rgba(6,8,18,.5),transparent 22%,transparent 58%,rgba(6,8,18,.86))}
+.film[data-w=aurora] video{filter:brightness(1.3) saturate(1.3)}
+.film[data-w=aurora]::after{background:radial-gradient(48% 30% at 50% 46%,rgba(6,8,18,.42),transparent),linear-gradient(rgba(6,8,18,.28),transparent 20%,transparent 66%,rgba(6,8,18,.8))}
+.rings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rings circle{fill:none;stroke:var(--ivory);stroke-width:1.5}
+
+.home{position:absolute;z-index:3;top:max(20px,env(safe-area-inset-top));left:0;right:0;display:grid;justify-items:center;gap:2px;pointer-events:none}
+.home svg{width:58px;height:58px}
+.home span{font:400 21px/1 Italiana,serif;letter-spacing:.2em;margin-right:-.2em}
+
+.title{position:absolute;z-index:2;left:var(--gut);right:var(--gut);top:46%;transform:translateY(-50%);text-align:center;text-shadow:0 1px 24px rgba(6,8,18,.7);transition:opacity .5s,filter .5s}
+.title.mist{opacity:0;filter:blur(12px)}
+.title h1{font:400 clamp(56px,13vw,168px)/.98 Italiana,serif;text-wrap:balance}
+.title p{font-size:clamp(18px,1.7vw,23px);margin-top:16px}
+.title p+p{margin-top:2px}
+
+.dock{position:absolute;z-index:3;left:var(--gut);right:var(--gut);bottom:max(24px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px}
+.worlds{display:flex;gap:clamp(20px,3.4vw,52px)}
+.worlds button{font:400 clamp(22px,2.3vw,32px)/1.1 Italiana,serif;padding:12px 0;opacity:.72;white-space:nowrap;background:linear-gradient(var(--ivory),var(--ivory)) 0 calc(100% - 6px)/0 1.5px no-repeat;transition:background-size .7s,opacity .3s}
+.worlds button:hover{opacity:1}
+.worlds [aria-pressed=true]{opacity:1;background-size:100% 1.5px}
+.tools{display:flex;gap:26px}
+.tools button{padding:12px 0;min-height:48px;white-space:nowrap}
+.tools button:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px}
+
+.intro{position:absolute;z-index:4;inset:0;display:grid;place-items:center;pointer-events:none;transition:opacity .7s}
+.intro svg{width:min(260px,58vw);overflow:visible}
+.intro .drop{fill:var(--ivory);animation:drop .8s cubic-bezier(.6,0,1,.6) both}
+.intro .g{transform-origin:100px 100px;animation:rise 1s .75s cubic-bezier(.2,1.7,.4,1) both}
+.intro .g:nth-of-type(2){animation-delay:.9s}.intro .g:nth-of-type(3){animation-delay:1.05s}
+@keyframes drop{from{transform:translateY(-190px);opacity:0}30%{opacity:1}96%{opacity:1}to{transform:none;opacity:0}}
+@keyframes rise{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.opening .home,.opening .dock{opacity:0}
+.home,.dock{transition:opacity .9s}
+body:not(.opening) .intro{opacity:0}
+
+.about{padding:clamp(72px,11vw,150px) var(--gut);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);max-width:1360px;margin:auto}
+.about h2{font:400 clamp(40px,5.6vw,80px)/1.04 Italiana,serif;text-wrap:balance}
+.about div{display:grid;gap:20px;align-content:start;max-width:34em;color:var(--mist);font-size:20px}
+.about strong{font-weight:400;color:var(--ivory)}
+footer{padding:0 var(--gut) max(36px,env(safe-area-inset-bottom));max-width:1360px;margin:auto;color:var(--mist)}
+
+@media (max-width:760px){
+ .home svg{width:50px;height:50px}.home span{font-size:19px}
+ .dock{grid-template-columns:1fr;gap:4px;justify-items:center}
+ .worlds{gap:0;width:100%;justify-content:space-between}.worlds button{font-size:clamp(20px,5.9vw,26px)}
+ .tools{gap:36px}
+ .about{grid-template-columns:1fr}.about div{font-size:18px}
+}
+@media (max-height:600px){.title{top:44%}.title h1{font-size:clamp(44px,14vh,84px)}}
+@media (prefers-reduced-motion:reduce){.intro *{animation:none!important}.intro .drop{opacity:0}.title,.worlds button{transition:none}}
+</style></head>
+<body class="opening">
+<main>
+<section class="stage" aria-label="Choose a world">
+ <div class="film" data-w="aurora"><video muted loop playsinline preload="none" poster="emotifs/aurora.jpg" src="emotifs/aurora.mp4" style="object-position:75% 50%"></video></div>
+ <div class="film" data-w="soft"><video muted loop playsinline preload="none" src="emotifs/soft.mp4"></video></div>
+ <div class="film" data-w="train"><video muted loop playsinline preload="none" src="emotifs/train.mp4"></video></div>
+ <svg class="rings" aria-hidden="true"></svg>
+ <div class="home" role="img" aria-label="Emotifs"><svg viewBox="42 42 116 116" aria-hidden="true"><g class="mark"><path d="M83.5 100H116.5A16.5 16.5 0 1 0 111.67 111.67"/><circle cx="100" cy="100" r="33"/><circle cx="100" cy="100" r="49.5"/></g></svg><span aria-hidden="true">EMOTIFS</span></div>
+ <div class="title mist" aria-live="polite"><h1>Aurora</h1><p>A frozen lake at nightfall</p><p>8 hours, for deep sleep</p></div>
+ <div class="dock">
+  <div class="worlds" role="group" aria-label="Worlds"><button data-w="aurora" aria-pressed="true">Aurora</button><button data-w="soft" aria-pressed="false">Soft Error</button><button data-w="train" aria-pressed="false">Night Train</button></div>
+  <div class="tools"><button id="snd">Turn sound on</button><button id="mov">Pause picture</button></div>
+ </div>
+ <div class="intro" aria-hidden="true"><svg viewBox="0 0 200 200"><circle class="drop" cx="100" cy="100" r="5"/><g class="g"><path class="mark" d="M83.5 100H116.5A16.5 16.5 0 1 0 111.67 111.67"/></g><g class="g"><circle class="mark" cx="100" cy="100" r="33"/></g><g class="g"><circle class="mark" cx="100" cy="100" r="49.5"/></g></svg></div>
+</section>
+<section class="about"><h2>Electronic motifs for every mood</h2>
+<div><p><strong>Emotifs makes long, slow videos to leave on.</strong> Put one on a screen while you sleep, work or read, and let it change so gradually you hardly notice.</p><p>Each world has its own picture and its own music, made for each other. No stock footage and no borrowed tracks.</p><p>The full-length videos are coming to YouTube.</p></div></section>
+</main>
+<footer>© 2026 Emotifs</footer>
+<audio id="au" loop preload="none"></audio>
+<script>
+const W={aurora:["Aurora","A frozen lake at nightfall","8 hours, for deep sleep"],soft:["Soft Error","Flowers in a failing memory","3 hours, for late-night focus"],train:["Night Train","City lights through the rain","3 hours, to study and unwind"]};
+const $=s=>document.querySelector(s),stage=$(".stage"),title=$(".title"),rings=$(".rings"),au=$("#au"),snd=$("#snd"),mov=$("#mov");
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let now=null,z=0,moving=!calm,sound=false,turn=0;
+const film=w=>$(`.film[data-w=${w}]`);
+function run(v){if(moving)v.play().catch(e=>{if(e.name==="AbortError")return;moving=false;label()})}
+function label(){mov.textContent=moving?"Pause picture":"Play picture";snd.textContent=sound?"Turn sound off":"Turn sound on"}
+function play(){au.src="emotifs/"+now+".mp3";au.play().catch(e=>{if(e.name==="AbortError")return;sound=false;label()})}
+function show(w,x,y){
+ if(w===now)return;const id=++turn,old=now,f=film(w),v=f.firstElementChild;now=w;
+ document.querySelectorAll(".worlds button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===w));
+ v.poster="emotifs/"+w+".jpg";f.style.zIndex=0;if(old)film(old).style.zIndex=-1;run(v);if(sound)play();
+ stage.style.isolation="isolate";
+ title.classList.add("mist");
+ setTimeout(()=>{if(id!==turn)return;const e=title.children;W[w].forEach((t,i)=>e[i].textContent=t);title.classList.remove("mist")},old?650:900);
+ const b=stage.getBoundingClientRect(),R=Math.hypot(Math.max(x,b.width-x),Math.max(y,b.height-y))+10;
+ f.style.setProperty("--x",x+"px");f.style.setProperty("--y",y+"px");
+ rings.replaceChildren();const cs=[0,1,2].map(()=>{const c=document.createElementNS("http://www.w3.org/2000/svg","circle");c.setAttribute("cx",x);c.setAttribute("cy",y);rings.append(c);return c});
+ const T=calm?1:1700,t0=performance.now();
+ (function step(t){if(id!==turn)return;const p=Math.min(1,Math.max(0,(t-t0)/T)),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,r=e*R;
+  f.style.setProperty("--r",r+"px");cs.forEach((c,i)=>{c.setAttribute("r",r*(1-.13*i));c.style.opacity=(1-p)*(.9-.28*i)});
+  if(p<1)requestAnimationFrame(step);else{f.style.setProperty("--r","200vmax");rings.replaceChildren();for(const k in W)if(k!==w){const o=film(k);o.style.setProperty("--r","0px");o.firstElementChild.pause()}}
+ })(t0)}
+document.querySelectorAll(".worlds button").forEach(b=>b.onclick=e=>{const s=stage.getBoundingClientRect(),q=b.getBoundingClientRect();show(b.dataset.w,(e.detail?e.clientX:q.left+q.width/2)-s.left,(e.detail?e.clientY:q.top)-s.top)});
+snd.onclick=()=>{sound=!sound;sound?play():au.pause();label()};
+mov.onclick=()=>{moving=!moving;const v=film(now).firstElementChild;moving?run(v):v.pause();label()};
+label();
+setTimeout(()=>{document.body.classList.remove("opening");show("aurora",stage.clientWidth/2,stage.clientHeight/2)},calm?50:2300);
+</script></body></html>
