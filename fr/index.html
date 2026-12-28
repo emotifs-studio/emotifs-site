@@ -144,7 +144,7 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--ivory);te
  <div class="film" data-w="aurora"><video muted loop playsinline preload="none" poster="/emotifs/aurora.jpg?v=4" src="/emotifs/aurora.mp4?v=4" data-hd="/emotifs/aurora-1080.mp4?v=4" style="object-position:75% 50%"></video></div>
  <div class="film" data-w="soft"><video muted loop playsinline preload="none" src="/emotifs/soft.mp4?v=3"></video></div>
  <div class="film" data-w="train"><video muted loop playsinline preload="none" src="/emotifs/train.mp4?v=3" data-hd="/emotifs/train-1080.mp4?v=4"></video></div>
- <div class="film" data-w="sea"><video muted loop playsinline preload="none" src="/emotifs/sea.mp4?v=4" data-hd="/emotifs/sea-1080.mp4?v=4" style="object-position:62% 50%"></video></div>
+ <div class="film" data-w="sea"><video muted loop playsinline preload="none" src="/emotifs/sea.mp4?v=5" data-hd="/emotifs/sea-1080.mp4?v=5" data-qhd="/emotifs/sea-1440.mp4?v=5" style="object-position:62% 50%"></video></div>
  <svg class="rings" aria-hidden="true"></svg>
  <div class="home" role="img" aria-label="Emotifs"><svg viewBox="42 42 116 116" aria-hidden="true"><g class="mark"><path d="M83.5 100H116.5A16.5 16.5 0 1 0 111.67 111.67"/><circle cx="100" cy="100" r="33"/><circle cx="100" cy="100" r="49.5"/></g></svg><span aria-hidden="true">EMOTIFS</span></div>
  <div class="title mist" aria-live="polite"><h1>Aurora</h1><p>Un lac gelé à la tombée de la nuit</p><p>8 heures, pour un sommeil profond</p></div>
@@ -166,8 +166,9 @@ const $=s=>document.querySelector(s),stage=$(".stage"),title=$(".title"),rings=$
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 let now=null,z=0,moving=!calm,sound=false,turn=0;
 const film=w=>$(`.film[data-w=${w}]`);
-/* Computers and tablets get the sharper loop; phones and data savers keep the light one, which is also the fallback. */
-if(Math.min(screen.width,screen.height)>=700&&!(navigator.connection&&navigator.connection.saveData))document.querySelectorAll("video[data-hd]").forEach(v=>{const sd=v.src;v.addEventListener("error",()=>{v.src=sd;if(now&&film(now)===v.parentNode)run(v)},{once:true});v.src=v.dataset.hd});
+/* Large computer screens get the sharpest loop that exists, other computers and tablets the 1080 one; phones and data savers keep the light one. If a loop fails, the next lighter one plays. */
+const net=navigator.connection||{},big=Math.min(screen.width,screen.height)>=700&&!net.saveData,huge=big&&screen.width*devicePixelRatio>=2400&&matchMedia("(pointer:fine)").matches;
+if(big)document.querySelectorAll("video[data-hd]").forEach(v=>{const d=v.dataset,c=[v.src];c.unshift(d.hd);if(huge&&d.qhd)c.unshift(d.qhd);let i=0;v.addEventListener("error",()=>{if(++i>=c.length)return;v.src=c[i];if(now&&film(now)===v.parentNode)run(v)});v.src=c[0]});
 function run(v){if(moving)v.play().catch(e=>{if(e.name==="AbortError"||(e.name==="NotSupportedError"&&v.dataset.hd))return;moving=false;label()})}
 function tip(b,on,t){b.setAttribute("aria-pressed",on);b.title=t}
 function label(){tip(mov,moving,moving?"Mettre l’image en pause":"Relancer l’image");tip(snd,sound,sound?"Couper le son":"Activer le son")}
@@ -178,7 +179,7 @@ function show(w,x,y){
  if(w===now)return;hold=performance.now()+5500;wake(); /* time to read the new title */
  const id=++turn,old=now,f=film(w),v=f.firstElementChild;now=w;
  document.querySelectorAll(".worlds button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===w));bringIn();
- v.poster="/emotifs/"+w+".jpg?v=4";f.style.zIndex=0;if(old)film(old).style.zIndex=-1;run(v);if(sound)play();
+ v.poster="/emotifs/"+w+".jpg?v="+(w==="sea"?5:4);f.style.zIndex=0;if(old)film(old).style.zIndex=-1;run(v);if(sound)play();
  stage.style.isolation="isolate";
  title.classList.add("mist");
  setTimeout(()=>{if(id!==turn)return;const e=title.children;W[w].forEach((t,i)=>e[i].textContent=t);title.classList.remove("mist")},old?650:900);
