@@ -23,6 +23,7 @@ svg .mark{fill:none;stroke:currentColor;stroke-width:5.6;stroke-linecap:round;st
 .film{position:absolute;inset:0;clip-path:circle(var(--r,0px) at var(--x,50%) var(--y,42%))}
 .film video{width:100%;height:100%;object-fit:cover;display:block}
 .film::after{content:"";position:absolute;inset:0;background:radial-gradient(65% 42% at 50% 45%,rgba(6,8,18,.62),transparent),linear-gradient(rgba(6,8,18,.5),transparent 22%,transparent 58%,rgba(6,8,18,.86))}
+.film::after{transition:opacity .6s}
 .film[data-w=aurora] video{filter:brightness(1.3) saturate(1.3)}
 .film[data-w=aurora]::after{background:radial-gradient(48% 30% at 50% 46%,rgba(6,8,18,.42),transparent),linear-gradient(rgba(6,8,18,.28),transparent 20%,transparent 66%,rgba(6,8,18,.8))}
 .rings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -43,9 +44,11 @@ svg .mark{fill:none;stroke:currentColor;stroke-width:5.6;stroke-linecap:round;st
 .worlds button{font:400 clamp(22px,2.3vw,32px)/1.1 Italiana,serif;padding:12px 0;opacity:.72;white-space:nowrap;background:linear-gradient(var(--ivory),var(--ivory)) 0 calc(100% - 6px)/0 1.5px no-repeat;transition:background-size .7s,opacity .3s}
 .worlds button:hover{opacity:1}
 .worlds [aria-pressed=true]{opacity:1;background-size:100% 1.5px}
-.tools{display:flex;gap:26px}
-.tools button{padding:12px 0;min-height:48px;white-space:nowrap}
-.tools button:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px}
+.tools{display:flex;gap:8px;margin-right:-12px}
+.tools button{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;opacity:.86;transition:background .3s,opacity .3s}
+@media (hover:hover){.tools button:hover{opacity:1;background:rgba(251,246,235,.16)}}
+.tools svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 6px rgba(6,8,18,.7))}
+.tools [aria-pressed=false] .on,.tools [aria-pressed=true] .off{display:none}
 
 .intro{position:absolute;z-index:4;inset:0;display:grid;place-items:center;pointer-events:none;transition:opacity .7s}
 .intro svg{width:min(260px,58vw);overflow:visible}
@@ -64,11 +67,18 @@ body:not(.opening) .intro{opacity:0}
 .about strong{font-weight:400;color:var(--ivory)}
 footer{padding:0 var(--gut) max(36px,env(safe-area-inset-bottom));max-width:1360px;margin:auto;color:var(--mist)}
 
+.full{overflow:hidden}
+.full .stage{position:fixed;inset:0;height:auto;min-height:0;z-index:10}
+.idle .stage{cursor:none}
+.idle .film::after,.idle .home,.idle .dock,.idle .title{opacity:0}
+.idle .dock{pointer-events:none}
+.idle .home,.idle .dock,.idle .title{transition-duration:.5s}
+
 @media (max-width:760px){
  .home svg{width:50px;height:50px}.home span{font-size:19px}
  .dock{grid-template-columns:1fr;gap:4px;justify-items:center}
  .worlds{gap:0;width:100%;justify-content:space-between}.worlds button{font-size:clamp(20px,5.9vw,26px)}
- .tools{gap:36px}
+ .tools{gap:16px;margin:0}
  .about{grid-template-columns:1fr}.about div{font-size:18px}
 }
 @media (max-height:600px){.title{top:44%}.title h1{font-size:clamp(44px,14vh,84px)}}
@@ -85,7 +95,7 @@ footer{padding:0 var(--gut) max(36px,env(safe-area-inset-bottom));max-width:1360
  <div class="title mist" aria-live="polite"><h1>Aurora</h1><p>A frozen lake at nightfall</p><p>8 hours, for deep sleep</p></div>
  <div class="dock">
   <div class="worlds" role="group" aria-label="Worlds"><button data-w="aurora" aria-pressed="true">Aurora</button><button data-w="soft" aria-pressed="false">Soft Error</button><button data-w="train" aria-pressed="false">Night Train</button></div>
-  <div class="tools"><button id="snd">Turn sound on</button><button id="mov">Pause picture</button></div>
+  <div class="tools"><button id="snd" aria-pressed="false" aria-label="Sound" title="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5z"/><path class="on" d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M15.8 9.8l4.4 4.4M20.2 9.8l-4.4 4.4"/></svg></button><button id="mov" aria-pressed="true" aria-label="Moving picture" title="Pause picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M9 6v12M15 6v12"/><path class="off" d="M8 5.5v13l10.5-6.5z"/></svg></button><button id="scr" aria-pressed="false" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="off" d="M4.5 9V4.5H9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15"/><path class="on" d="M9 4.5V9H4.5M19.5 9H15V4.5M15 19.5V15h4.5M4.5 15H9v4.5"/></svg></button></div>
  </div>
  <div class="intro" aria-hidden="true"><svg viewBox="0 0 200 200"><circle class="drop" cx="100" cy="100" r="5"/><g class="g"><path class="mark" d="M83.5 100H116.5A16.5 16.5 0 1 0 111.67 111.67"/></g><g class="g"><circle class="mark" cx="100" cy="100" r="33"/></g><g class="g"><circle class="mark" cx="100" cy="100" r="49.5"/></g></svg></div>
 </section>
@@ -101,7 +111,8 @@ const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 let now=null,z=0,moving=!calm,sound=false,turn=0;
 const film=w=>$(`.film[data-w=${w}]`);
 function run(v){if(moving)v.play().catch(e=>{if(e.name==="AbortError")return;moving=false;label()})}
-function label(){mov.textContent=moving?"Pause picture":"Play picture";snd.textContent=sound?"Turn sound off":"Turn sound on"}
+function tip(b,on,t){b.setAttribute("aria-pressed",on);b.title=t}
+function label(){tip(mov,moving,moving?"Pause picture":"Play picture");tip(snd,sound,sound?"Turn sound off":"Turn sound on")}
 function play(){au.src="emotifs/"+now+".mp3";au.play().catch(e=>{if(e.name==="AbortError")return;sound=false;label()})}
 function show(w,x,y){
  if(w===now)return;const id=++turn,old=now,f=film(w),v=f.firstElementChild;now=w;
@@ -122,5 +133,20 @@ document.querySelectorAll(".worlds button").forEach(b=>b.onclick=e=>{const s=sta
 snd.onclick=()=>{sound=!sound;sound?play():au.pause();label()};
 mov.onclick=()=>{moving=!moving;const v=film(now).firstElementChild;moving?run(v):v.pause();label()};
 label();
-setTimeout(()=>{document.body.classList.remove("opening");show("aurora",stage.clientWidth/2,stage.clientHeight/2)},calm?50:2300);
+const scr=$("#scr"),root=document.documentElement,cls=document.body.classList;let full=false,idle,lock,px=0,py=0;
+function hide(){if(cls.contains("opening")||(!full&&scrollY>40)||$(".dock :focus-visible"))return;cls.add("idle")}
+function wake(ms){cls.remove("idle");clearTimeout(idle);idle=setTimeout(hide,ms>0?ms:3500)}
+async function stayOn(){try{const l=await navigator.wakeLock.request("screen");if(full)lock=l;else l.release()}catch(e){}}
+function setFull(on){full=on;cls.toggle("full",on);tip(scr,on,on?"Exit full screen":"Full screen");wake();
+ if(on){stayOn();if(root.requestFullscreen)root.requestFullscreen().catch(()=>{})}
+ else{if(lock){lock.release().catch(()=>{});lock=null}if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}}
+scr.onclick=()=>setFull(!full);
+if(!document.fullscreenEnabled)scr.style.display="none";
+addEventListener("pointermove",e=>{if(cls.contains("idle")&&Math.hypot(e.clientX-px,e.clientY-py)<12)return;px=e.clientX;py=e.clientY;wake(e.pointerType!=="mouse"||e.target.closest(".dock")?3500:1200)});
+root.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"&&!cls.contains("idle"))wake(150)});
+["pointerdown","keydown","focusin","scroll"].forEach(e=>addEventListener(e,()=>wake(),{passive:true}));
+addEventListener("keydown",e=>{if(e.key==="Escape"&&full)setFull(false)});
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&full)setFull(false)});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&full)stayOn()});
+setTimeout(()=>{document.body.classList.remove("opening");wake(6500);show("aurora",stage.clientWidth/2,stage.clientHeight/2)},calm?50:2300);
 </script><!-- Published from GitHub --></body></html>
