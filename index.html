@@ -168,7 +168,6 @@ function setFull(on){full=on;cls.toggle("full",on);tip(scr,on,on?"Exit full scre
  if(on){stayOn();if(root.requestFullscreen)root.requestFullscreen().catch(()=>{})}
  else{if(lock){lock.release().catch(()=>{});lock=null}if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}}
 scr.onclick=()=>setFull(!full);
-if(!document.fullscreenEnabled)scr.style.display="none";
 /* Small mouse movements never bring the text back or keep it up: only a move of 40px or more without a pause counts. */
 addEventListener("pointermove",e=>{if(e.pointerType==="mouse"){if(e.timeStamp-pt>400){px=e.clientX;py=e.clientY}pt=e.timeStamp;if(Math.hypot(e.clientX-px,e.clientY-py)<40)return}px=e.clientX;py=e.clientY;wake(e.pointerType!=="mouse"||e.target.closest(".dock")?3500:1200)});
 root.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"&&!cls.contains("idle"))wake(150)});
