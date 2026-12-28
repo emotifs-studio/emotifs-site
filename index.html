@@ -171,9 +171,9 @@ if(big)document.querySelectorAll("video[data-hd]").forEach(v=>{const d=v.dataset
 function run(v){if(moving)v.play().catch(e=>{if(e.name==="AbortError"||(e.name==="NotSupportedError"&&v.dataset.hd))return;moving=false;label()})}
 function tip(b,on,t){b.setAttribute("aria-pressed",on);b.title=t}
 function label(){tip(mov,moving,moving?"Pause picture":"Play picture");tip(snd,sound,sound?"Turn sound off":"Turn sound on")}
-/* Music: each file is a true loop of LOOP seconds, with half a second of its own end before it and of its own start after it.
+/* Music: each file is a true loop of LOOP seconds, with one second of its own end before it and of its own start after it.
    The repeat happens inside that overlap, so there is no gap whatever padding the MP3 decoder leaves. */
-const LOOP={aurora:60,soft:60,train:60,sea:60},LEAD=.5;let ac,song=null,ask=0,tune={};
+const LOOP={aurora:120,soft:120,train:120,sea:60},LEAD=1;let ac,song=null,ask=0,tune={};
 function load(w){if(tune.w!==w)tune={w,buf:fetch("/emotifs/"+w+".mp3?v=6").then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(b=>ac.decodeAudioData(b))};return tune.buf}
 function quiet(sec){ask++;if(!song)return;const {src,vol,from}=song,t=ac.currentTime;song=null;vol.gain.cancelScheduledValues(0);vol.gain.setValueAtTime(Math.min(1,(t-from)/2.5),t);vol.gain.linearRampToValueAtTime(0,t+sec);src.stop(t+sec+.05);
  setTimeout(()=>{if(!sound)ac.suspend()},sec*1000+200)}
