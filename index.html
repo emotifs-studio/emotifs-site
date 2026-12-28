@@ -139,7 +139,8 @@ let ramp;
 function fade(to,ms,done){clearInterval(ramp);const from=au.volume,t=performance.now();ramp=setInterval(()=>{const p=Math.min(1,(performance.now()-t)/ms);au.volume=from+(to-from)*p;if(p===1){clearInterval(ramp);if(done)done()}},40)}
 function play(){clearInterval(ramp);au.src="/emotifs/"+now+".mp3?v=3";au.volume=0;au.play().then(()=>{if(sound)fade(1,2500)}).catch(e=>{if(e.name==="AbortError")return;sound=false;label()})}
 function show(w,x,y){
- if(w===now)return;const id=++turn,old=now,f=film(w),v=f.firstElementChild;now=w;
+ if(w===now)return;hold=performance.now()+5500;wake(); /* time to read the new title */
+ const id=++turn,old=now,f=film(w),v=f.firstElementChild;now=w;
  document.querySelectorAll(".worlds button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===w));
  v.poster="/emotifs/"+w+".jpg?v=4";f.style.zIndex=0;if(old)film(old).style.zIndex=-1;run(v);if(sound)play();
  stage.style.isolation="isolate";
@@ -157,9 +158,9 @@ document.querySelectorAll(".worlds button").forEach(b=>b.onclick=e=>{const s=sta
 snd.onclick=()=>{snd.classList.remove("ask");snd.setAttribute("aria-label","Sound");sound=!sound;sound?play():fade(0,500,()=>au.pause());label()};
 mov.onclick=()=>{moving=!moving;const v=film(now).firstElementChild;moving?run(v):v.pause();label()};
 label();
-const scr=$("#scr"),root=document.documentElement,cls=document.body.classList;let full=false,idle,lock,px=0,py=0,pt=0;
+const scr=$("#scr"),root=document.documentElement,cls=document.body.classList;let full=false,idle,lock,px=0,py=0,pt=0,hold=0;
 function hide(){if(cls.contains("opening")||(!full&&scrollY>40)||$(".dock :focus-visible"))return;cls.add("idle")}
-function wake(ms){cls.remove("idle");clearTimeout(idle);idle=setTimeout(hide,ms>0?ms:3500)}
+function wake(ms){cls.remove("idle");clearTimeout(idle);idle=setTimeout(hide,Math.max(ms>0?ms:3500,hold-performance.now()))}
 async function stayOn(){try{const l=await navigator.wakeLock.request("screen");if(full)lock=l;else l.release()}catch(e){}}
 function setFull(on){full=on;cls.toggle("full",on);tip(scr,on,on?"Exit full screen":"Full screen");wake();
  if(on){stayOn();if(root.requestFullscreen)root.requestFullscreen().catch(()=>{})}
