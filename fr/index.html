@@ -102,7 +102,10 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--ivory);te
 @media (max-width:760px){
  .home svg{width:50px;height:50px}.home span{font-size:19px}
  .dock{grid-template-columns:1fr;gap:4px;justify-items:center}
- .worlds{gap:0;width:100%;justify-content:space-between}.worlds button{font-size:clamp(15px,4.75vw,26px)}
+ /* Phones: a swipeable row, sized so three names fit and the next one shows at the edge. */
+ .worlds{--l:0px;--r:0px;gap:5vw;width:auto;justify-self:stretch;margin:0 calc(var(--gut)*-1);padding:0 var(--gut);justify-content:safe center;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent)}
+ .worlds::-webkit-scrollbar{display:none}.worlds.l{--l:48px}.worlds.r{--r:48px}
+ .worlds button{flex:none;font-size:clamp(18px,5.9vw,26px)}
  .tools{gap:16px;margin:0}.tools:has(.ask){gap:4px}
  .about{grid-template-columns:1fr}.about div{font-size:18px}
 }
@@ -112,7 +115,7 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--ivory);te
  .home svg{width:34px;height:34px}.home span{font-size:17px}
  .title{top:49%}.title h1{font-size:clamp(44px,19vh,96px)}.title p{font-size:clamp(16px,4.6vh,20px);margin-top:8px}.title p+p{margin-top:0}
  .dock{grid-template-columns:1fr auto;justify-items:start;align-items:center;left:max(var(--gut),env(safe-area-inset-left));right:max(var(--gut),env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom))}
- .worlds{width:auto;gap:clamp(18px,3.4vw,40px);justify-content:start}.worlds button{font-size:22px}.tools{gap:4px}
+ .worlds{width:auto;gap:clamp(18px,3.4vw,40px);justify-content:start;margin:0;padding:0;overflow:visible;-webkit-mask-image:none;mask-image:none}.worlds button{font-size:22px}.tools{gap:4px}
  .intro svg{width:min(200px,50vh)}
 }
 /* On screens wider than the picture, show the whole train window and carry the carriage wall out to the sides. */
@@ -172,7 +175,7 @@ function play(){clearInterval(ramp);au.src="/emotifs/"+now+".mp3?v=3";au.volume=
 function show(w,x,y){
  if(w===now)return;hold=performance.now()+5500;wake(); /* time to read the new title */
  const id=++turn,old=now,f=film(w),v=f.firstElementChild;now=w;
- document.querySelectorAll(".worlds button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===w));
+ document.querySelectorAll(".worlds button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===w));bringIn();
  v.poster="/emotifs/"+w+".jpg?v=4";f.style.zIndex=0;if(old)film(old).style.zIndex=-1;run(v);if(sound)play();
  stage.style.isolation="isolate";
  title.classList.add("mist");
@@ -185,6 +188,10 @@ function show(w,x,y){
   f.style.setProperty("--r",r+"px");cs.forEach((c,i)=>{c.setAttribute("r",r*(1-.13*i));c.style.opacity=(1-p)*(.9-.28*i)});
   if(p<1)requestAnimationFrame(step);else{f.style.setProperty("--r","200vmax");rings.replaceChildren();for(const k in W)if(k!==w){const o=film(k);o.style.setProperty("--r","0px");o.firstElementChild.pause()}}
  })(t0)}
+/* Swipeable names: fade whichever side has more, and bring the chosen name into view. */
+const row=$(".worlds"),more=()=>{row.classList.toggle("l",row.scrollLeft>4);row.classList.toggle("r",row.scrollWidth-row.clientWidth-row.scrollLeft>4)};
+function bringIn(){const b=row.querySelector("[aria-pressed=true]");if(b&&row.scrollWidth>row.clientWidth+4)row.scrollTo({left:b.offsetLeft-row.offsetLeft-(row.clientWidth-b.offsetWidth)/2,behavior:calm?"auto":"smooth"})}
+row.addEventListener("scroll",()=>{more();if(!cls.contains("idle"))wake()},{passive:true});addEventListener("resize",more);if(document.fonts)document.fonts.ready.then(more);more();
 document.querySelectorAll(".worlds button").forEach(b=>b.onclick=e=>{const s=stage.getBoundingClientRect(),q=b.getBoundingClientRect();show(b.dataset.w,(e.detail?e.clientX:q.left+q.width/2)-s.left,(e.detail?e.clientY:q.top)-s.top)});
 snd.onclick=()=>{snd.classList.remove("ask");snd.setAttribute("aria-label","Son");sound=!sound;sound?play():fade(0,500,()=>au.pause());label()};
 mov.onclick=()=>{moving=!moving;const v=film(now).firstElementChild;moving?run(v):v.pause();label()};
