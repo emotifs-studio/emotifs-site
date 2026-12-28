@@ -159,10 +159,9 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--ivory);te
 <div><p><strong>Emotifs makes long, slow videos to leave on.</strong> Put one on a screen while you sleep, work or read, and let it change so gradually you hardly notice.</p><p>Each world has its own picture and its own music, made for each other. No stock footage and no borrowed tracks.</p><p>The full-length videos are coming to YouTube.</p></div></section>
 </main>
 <footer><span>© 2026 Emotifs</span><a href="/privacy/">Privacy</a><nav aria-label="Language"><a href="/fr/" hreflang="fr" lang="fr">Français</a></nav></footer>
-<audio id="au" loop preload="none"></audio>
 <script>
 const W={aurora:["Aurora","A frozen lake at nightfall","8 hours, for deep sleep"],soft:["Soft Error","Flowers in a failing memory","3 hours, for focus at any hour"],train:["Night Train","Tokyo in the rain","3 hours, to study and unwind"],sea:["Second Sea","A quiet tide on another world","3 hours, for focus and drift"]};
-const $=s=>document.querySelector(s),stage=$(".stage"),title=$(".title"),rings=$(".rings"),au=$("#au"),snd=$("#snd"),mov=$("#mov");
+const $=s=>document.querySelector(s),stage=$(".stage"),title=$(".title"),rings=$(".rings"),snd=$("#snd"),mov=$("#mov");
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 let now=null,z=0,moving=!calm,sound=false,turn=0;
 const film=w=>$(`.film[data-w=${w}]`);
@@ -172,9 +171,19 @@ if(big)document.querySelectorAll("video[data-hd]").forEach(v=>{const d=v.dataset
 function run(v){if(moving)v.play().catch(e=>{if(e.name==="AbortError"||(e.name==="NotSupportedError"&&v.dataset.hd))return;moving=false;label()})}
 function tip(b,on,t){b.setAttribute("aria-pressed",on);b.title=t}
 function label(){tip(mov,moving,moving?"Pause picture":"Play picture");tip(snd,sound,sound?"Turn sound off":"Turn sound on")}
-let ramp;
-function fade(to,ms,done){clearInterval(ramp);const from=au.volume,t=performance.now();ramp=setInterval(()=>{const p=Math.min(1,(performance.now()-t)/ms);au.volume=from+(to-from)*p;if(p===1){clearInterval(ramp);if(done)done()}},40)}
-function play(){clearInterval(ramp);au.src="/emotifs/"+now+".mp3?v=3";au.volume=0;au.play().then(()=>{if(sound)fade(1,2500)}).catch(e=>{if(e.name==="AbortError")return;sound=false;label()})}
+/* Music: each file is a true loop of LOOP seconds, with half a second of its own end before it and of its own start after it.
+   The repeat happens inside that overlap, so there is no gap whatever padding the MP3 decoder leaves. */
+const LOOP={aurora:60,soft:60,train:60,sea:60},LEAD=.5;let ac,song=null,ask=0,tune={};
+function load(w){if(tune.w!==w)tune={w,buf:fetch("/emotifs/"+w+".mp3?v=6").then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(b=>ac.decodeAudioData(b))};return tune.buf}
+function quiet(sec){ask++;if(!song)return;const {src,vol,from}=song,t=ac.currentTime;song=null;vol.gain.cancelScheduledValues(0);vol.gain.setValueAtTime(Math.min(1,(t-from)/2.5),t);vol.gain.linearRampToValueAtTime(0,t+sec);src.stop(t+sec+.05);
+ setTimeout(()=>{if(!sound)ac.suspend()},sec*1000+200)}
+function play(){
+ if(!ac){if(navigator.audioSession)navigator.audioSession.type="playback";ac=new(window.AudioContext||webkitAudioContext)()}
+ ac.resume();quiet(1);const id=ask,w=now;
+ load(w).then(buf=>{if(id!==ask)return;const src=ac.createBufferSource(),vol=ac.createGain(),from=ac.currentTime;
+  src.buffer=buf;src.loop=true;src.loopStart=LEAD;src.loopEnd=LEAD+LOOP[w];vol.gain.setValueAtTime(0,from);vol.gain.linearRampToValueAtTime(1,from+2.5);
+  src.connect(vol).connect(ac.destination);src.start(0,LEAD);song={src,vol,from}}).catch(()=>{tune={};if(id!==ask)return;sound=false;label()})}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&sound&&ac&&ac.state!=="running")ac.resume()});
 function show(w,x,y){
  if(w===now)return;hold=performance.now()+5500;wake(); /* time to read the new title */
  const id=++turn,old=now,f=film(w),v=f.firstElementChild;now=w;
@@ -196,7 +205,7 @@ const row=$(".worlds"),more=()=>{row.classList.toggle("l",row.scrollLeft>4);row.
 function bringIn(){const b=row.querySelector("[aria-pressed=true]");if(b&&row.scrollWidth>row.clientWidth+4)row.scrollTo({left:b.offsetLeft-row.offsetLeft-(row.clientWidth-b.offsetWidth)/2,behavior:calm?"auto":"smooth"})}
 row.addEventListener("scroll",()=>{more();if(!cls.contains("idle"))wake()},{passive:true});addEventListener("resize",more);if(document.fonts)document.fonts.ready.then(more);more();
 document.querySelectorAll(".worlds button").forEach(b=>b.onclick=e=>{const s=stage.getBoundingClientRect(),q=b.getBoundingClientRect();show(b.dataset.w,(e.detail?e.clientX:q.left+q.width/2)-s.left,(e.detail?e.clientY:q.top)-s.top)});
-snd.onclick=()=>{snd.classList.remove("ask");snd.setAttribute("aria-label","Sound");sound=!sound;sound?play():fade(0,500,()=>au.pause());label()};
+snd.onclick=()=>{snd.classList.remove("ask");snd.setAttribute("aria-label","Sound");sound=!sound;sound?play():quiet(.5);label()};
 mov.onclick=()=>{moving=!moving;const v=film(now).firstElementChild;moving?run(v):v.pause();label()};
 label();
 const scr=$("#scr"),root=document.documentElement,cls=document.body.classList;let full=false,idle,lock,px=0,py=0,pt=0,hold=0;
@@ -221,7 +230,7 @@ function showLeft(){const s=Math.max(0,Math.ceil((endsAt-Date.now())/1000)),h=Ma
 function startTimer(sec){clearInterval(tick);endsAt=Date.now()+sec*1000;tick=setInterval(showLeft,500);tim.classList.add("run");off.hidden=false;tim.title="Timer running";showLeft()}
 function stopTimer(){clearInterval(tick);left.textContent="";tim.classList.remove("run");off.hidden=true;tim.title="Set a timer";menu.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",false))}
 function finish(){stopTimer();openMenu(false);if(document.activeElement)document.activeElement.blur();cls.add("ended");hold=performance.now()+16000;wake(); /* message stays through the 8 s fade and 8 s more */
- if(sound){sound=false;fade(0,8000,()=>au.pause());label()}
+ if(sound){sound=false;quiet(8);label()}
  sleepT=setTimeout(()=>{film(now).firstElementChild.pause();if(lock){lock.release().catch(()=>{});lock=null}},8200)}
 function comeBack(){if(!cls.contains("ended"))return;clearTimeout(sleepT);cls.remove("ended");hold=0;run(film(now).firstElementChild);if(full&&!lock)stayOn();wake()}
 tim.onclick=()=>openMenu(menu.hidden);
