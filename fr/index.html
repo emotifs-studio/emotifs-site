@@ -55,6 +55,24 @@ svg .mark{fill:none;stroke:currentColor;stroke-width:5.6;stroke-linecap:round;st
 #snd.ask span{max-width:11em;opacity:1;margin-left:9px}
 .tools [aria-pressed=false] .on,.tools [aria-pressed=true] .off{display:none}
 
+/* Timer: choices open above the button; at zero the music fades and the stage goes dark until a click, tap or key. */
+.tools{position:relative}
+.tools #tim{width:auto;min-width:48px;padding:0 11px;display:flex;align-items:center;border-radius:24px}
+#tim svg{flex:none}
+#left{font-size:17px;line-height:1.4;margin-left:8px;min-width:2.6em;text-align:left;font-variant-numeric:tabular-nums;text-shadow:0 1px 10px rgba(6,8,18,.8)}
+#left:empty{display:none}#left.h{min-width:3.7em}
+.tools #menu{position:absolute;right:0;bottom:calc(100% + 10px);width:288px;padding:16px;border-radius:18px;background:rgba(16,18,38,.97);box-shadow:0 10px 40px rgba(6,8,18,.5);display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.tools #menu[hidden],#menu [hidden]{display:none}
+#menu p{grid-column:1/-1;font-size:17px;color:var(--mist)}
+.tools #menu button{width:auto;height:46px;border-radius:12px;font-size:17px;opacity:1;background:rgba(251,246,235,.1)}
+.tools #menu button[aria-pressed=true]{background:var(--ivory);color:var(--night)}
+.tools #menu #off{grid-column:1/-1;background:none}
+@media (hover:hover){.tools #menu button:not([aria-pressed=true]):hover{background:rgba(251,246,235,.22)}}
+.end{position:absolute;inset:0;z-index:12;background:#000;display:grid;place-content:center;gap:12px;text-align:center;opacity:0;visibility:hidden;transition:opacity 1.2s,visibility 0s 1.2s;cursor:pointer}
+.ended .end{opacity:1;visibility:visible;transition:opacity 8s}
+.end strong{font:400 clamp(40px,7vw,72px)/1.1 Italiana,serif}.end span{font-size:18px;color:var(--mist)}
+.end>*{transition:opacity .6s}.idle .end{cursor:none}.idle .end>*{opacity:0}
+
 .intro{position:absolute;z-index:4;inset:0;display:grid;place-items:center;pointer-events:none;transition:opacity .7s}
 .intro svg{width:min(260px,58vw);overflow:visible}
 .intro .drop{fill:var(--ivory);animation:drop .8s cubic-bezier(.6,0,1,.6) both}
@@ -103,6 +121,16 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--ivory);te
  .film[data-w=train] video{object-fit:contain}
 }
 @media (max-height:600px) and (min-width:540px) and (max-width:759px){.worlds{gap:14px}.worlds button{font-size:18px}#snd.ask span{max-width:0;opacity:0;margin:0}}
+/* Room for the timer on phones: the sound label gives way first. */
+@media (max-width:760px){.tools:has(.run) #snd span{max-width:0;opacity:0;margin:0}.tools:has(.run){gap:4px}}
+@media (max-width:380px){.tools:has(.ask){gap:0}}
+@media (max-width:350px){#snd.ask span{max-width:0;opacity:0;margin:0}}
+@media (max-height:600px) and (min-width:540px) and (max-width:900px){#snd.ask span{max-width:0;opacity:0;margin:0}}
+@media (max-height:600px) and (min-width:540px) and (max-width:1000px){.tools:has(.run) #snd span{max-width:0;opacity:0;margin:0}}
+@media (max-height:600px) and (min-width:540px) and (max-width:700px){.tools{gap:0}.tools>button{width:44px}.tools #snd,.tools #tim{min-width:44px;padding:0 9px}}
+@media (max-height:600px) and (min-width:540px) and (max-width:620px){.worlds{gap:10px}.worlds button{font-size:15px}.tools>button{width:40px}.tools #snd,.tools #tim{min-width:40px;padding:0 7px}#left{font-size:15px;margin-left:5px}}
+@media (max-width:539px){.tools #menu{right:50%;transform:translateX(50%)}}
+@media (max-height:420px){.tools #menu{padding:12px;gap:6px}.tools #menu button{height:40px}}
 @media (prefers-reduced-motion:reduce){#snd span{transition:none}.intro *{animation:none!important}.intro .drop{opacity:0}.title,.worlds button{transition:none}}
 </style></head>
 <body class="opening">
@@ -117,8 +145,9 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--ivory);te
  <div class="title mist" aria-live="polite"><h1>Aurora</h1><p>Un lac gelé à la tombée de la nuit</p><p>8 heures, pour un sommeil profond</p></div>
  <div class="dock">
   <div class="worlds" role="group" aria-label="Mondes"><button data-w="aurora" aria-pressed="true">Aurora</button><button data-w="soft" aria-pressed="false">Soft Error</button><button data-w="train" aria-pressed="false">Night Train</button><button data-w="sea" aria-pressed="false">Second Sea</button></div>
-  <div class="tools"><button id="snd" class="ask" aria-pressed="false" aria-label="Écouter avec le son" title="Activer le son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5z"/><path class="on" d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M15.8 9.8l4.4 4.4M20.2 9.8l-4.4 4.4"/></svg><span aria-hidden="true">Écouter avec le son</span></button><button id="mov" aria-pressed="true" aria-label="Image animée" title="Mettre l’image en pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M9 6v12M15 6v12"/><path class="off" d="M8 5.5v13l10.5-6.5z"/></svg></button><button id="scr" aria-pressed="false" aria-label="Plein écran" title="Plein écran"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="off" d="M4.5 9V4.5H9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15"/><path class="on" d="M9 4.5V9H4.5M19.5 9H15V4.5M15 19.5V15h4.5M4.5 15H9v4.5"/></svg></button></div>
+  <div class="tools"><button id="snd" class="ask" aria-pressed="false" aria-label="Écouter avec le son" title="Activer le son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5z"/><path class="on" d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M15.8 9.8l4.4 4.4M20.2 9.8l-4.4 4.4"/></svg><span aria-hidden="true">Écouter avec le son</span></button><button id="tim" aria-expanded="false" aria-controls="menu" aria-label="Minuterie" title="Régler une minuterie"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.6 1.8M9.8 2.8h4.4"/></svg><span id="left"></span></button><div id="menu" role="group" aria-label="Minuterie" hidden><p>Fondu au noir après</p><button data-m="15" aria-pressed="false">15 min</button><button data-m="30" aria-pressed="false">30 min</button><button data-m="45" aria-pressed="false">45 min</button><button data-m="60" aria-pressed="false">1 heure</button><button data-m="120" aria-pressed="false">2 heures</button><button data-m="180" aria-pressed="false">3 heures</button><button id="off" hidden>Arrêter la minuterie</button></div><button id="mov" aria-pressed="true" aria-label="Image animée" title="Mettre l’image en pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M9 6v12M15 6v12"/><path class="off" d="M8 5.5v13l10.5-6.5z"/></svg></button><button id="scr" aria-pressed="false" aria-label="Plein écran" title="Plein écran"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="off" d="M4.5 9V4.5H9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15"/><path class="on" d="M9 4.5V9H4.5M19.5 9H15V4.5M15 19.5V15h4.5M4.5 15H9v4.5"/></svg></button></div>
  </div>
+ <div class="end" role="status"><strong>C’est terminé</strong><span>Cliquez ou touchez pour revenir</span></div>
  <div class="intro" aria-hidden="true"><svg viewBox="0 0 200 200"><circle class="drop" cx="100" cy="100" r="5"/><g class="g"><path class="mark" d="M83.5 100H116.5A16.5 16.5 0 1 0 111.67 111.67"/></g><g class="g"><circle class="mark" cx="100" cy="100" r="33"/></g><g class="g"><circle class="mark" cx="100" cy="100" r="49.5"/></g></svg></div>
 </section>
 <section class="about"><h2>Des motifs électroniques pour chaque humeur</h2>
@@ -161,7 +190,7 @@ snd.onclick=()=>{snd.classList.remove("ask");snd.setAttribute("aria-label","Son"
 mov.onclick=()=>{moving=!moving;const v=film(now).firstElementChild;moving?run(v):v.pause();label()};
 label();
 const scr=$("#scr"),root=document.documentElement,cls=document.body.classList;let full=false,idle,lock,px=0,py=0,pt=0,hold=0;
-function hide(){if(cls.contains("opening")||(!full&&scrollY>40)||$(".dock :focus-visible"))return;cls.add("idle")}
+function hide(){if(cls.contains("opening")||(!full&&scrollY>40)||$(".dock :focus-visible")||!menu.hidden)return;cls.add("idle")}
 function wake(ms){cls.remove("idle");clearTimeout(idle);idle=setTimeout(hide,Math.max(ms>0?ms:3500,hold-performance.now()))}
 async function stayOn(){try{const l=await navigator.wakeLock.request("screen");if(full)lock=l;else l.release()}catch(e){}}
 function setFull(on){full=on;cls.toggle("full",on);tip(scr,on,on?"Quitter le plein écran":"Plein écran");wake();
@@ -172,8 +201,23 @@ scr.onclick=()=>setFull(!full);
 addEventListener("pointermove",e=>{if(e.pointerType==="mouse"){if(e.timeStamp-pt>400){px=e.clientX;py=e.clientY}pt=e.timeStamp;if(Math.hypot(e.clientX-px,e.clientY-py)<40)return}px=e.clientX;py=e.clientY;wake(e.pointerType!=="mouse"||e.target.closest(".dock")?3500:1200)});
 root.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"&&!cls.contains("idle"))wake(150)});
 ["pointerdown","keydown","focusin","scroll"].forEach(e=>addEventListener(e,()=>wake(),{passive:true}));
-addEventListener("keydown",e=>{if(e.key==="Escape"&&full)setFull(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&full&&menu.hidden)setFull(false)});
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&full)setFull(false)});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&full)stayOn()});
+const tim=$("#tim"),menu=$("#menu"),left=$("#left"),off=$("#off"),end=$(".end");let endsAt=0,tick,sleepT;
+function openMenu(on){menu.hidden=!on;tim.setAttribute("aria-expanded",on);wake()}
+function showLeft(){const s=Math.max(0,Math.ceil((endsAt-Date.now())/1000)),h=Math.floor(s/3600),m=Math.floor(s/60)%60,p=n=>String(n).padStart(2,"0");
+ left.textContent=h?h+":"+p(m)+":"+p(s%60):m+":"+p(s%60);left.classList.toggle("h",h>0);if(s<=0)finish()}
+function startTimer(sec){clearInterval(tick);endsAt=Date.now()+sec*1000;tick=setInterval(showLeft,500);tim.classList.add("run");off.hidden=false;tim.title="Minuterie en cours";showLeft()}
+function stopTimer(){clearInterval(tick);left.textContent="";tim.classList.remove("run");off.hidden=true;tim.title="Régler une minuterie";menu.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",false))}
+function finish(){stopTimer();openMenu(false);if(document.activeElement)document.activeElement.blur();cls.add("ended");
+ if(sound){sound=false;fade(0,8000,()=>au.pause());label()}
+ sleepT=setTimeout(()=>{film(now).firstElementChild.pause();if(lock){lock.release().catch(()=>{});lock=null}},8200)}
+function comeBack(){if(!cls.contains("ended"))return;clearTimeout(sleepT);cls.remove("ended");run(film(now).firstElementChild);if(full&&!lock)stayOn();wake()}
+tim.onclick=()=>openMenu(menu.hidden);
+menu.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b===off)stopTimer();else{menu.querySelectorAll("[data-m]").forEach(o=>o.setAttribute("aria-pressed",o===b));startTimer(b.dataset.m*60)}openMenu(false);if(e.detail===0)tim.focus()};
+end.onclick=comeBack;
+addEventListener("pointerdown",e=>{if(!menu.hidden&&!e.target.closest("#menu,#tim"))openMenu(false)});
+addEventListener("keydown",e=>{if(cls.contains("ended")){e.preventDefault();comeBack()}else if(e.key==="Escape"&&!menu.hidden){openMenu(false);tim.focus()}});
 setTimeout(()=>{document.body.classList.remove("opening");wake(6500);show("aurora",stage.clientWidth/2,stage.clientHeight/2)},calm?50:2300);
 </script><!-- Published from GitHub --></body></html>
