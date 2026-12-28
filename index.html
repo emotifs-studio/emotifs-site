@@ -85,7 +85,15 @@ footer a{color:inherit;text-underline-offset:5px}footer a:hover{color:var(--ivor
  .tools{gap:16px;margin:0}
  .about{grid-template-columns:1fr}.about div{font-size:18px}
 }
-@media (max-height:600px){.title{top:44%}.title h1{font-size:clamp(44px,14vh,84px)}}
+@media (max-height:600px){
+ .stage{min-height:300px}
+ .home{top:max(14px,env(safe-area-inset-top));grid-auto-flow:column;justify-content:center;align-items:center;gap:10px}
+ .home svg{width:34px;height:34px}.home span{font-size:17px}
+ .title{top:49%}.title h1{font-size:clamp(44px,19vh,96px)}.title p{font-size:clamp(16px,4.6vh,20px);margin-top:8px}.title p+p{margin-top:0}
+ .dock{grid-template-columns:1fr auto;justify-items:start;align-items:center;left:max(var(--gut),env(safe-area-inset-left));right:max(var(--gut),env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom))}
+ .worlds{width:auto;gap:clamp(18px,3.4vw,40px);justify-content:start}.worlds button{font-size:22px}.tools{gap:4px}
+ .intro svg{width:min(200px,50vh)}
+}
 @media (prefers-reduced-motion:reduce){.intro *{animation:none!important}.intro .drop{opacity:0}.title,.worlds button{transition:none}}
 </style></head>
 <body class="opening">
