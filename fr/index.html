@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr-CA"><head><meta charset="utf-8"><title>Emotifs : des mondes d’ambiance pour dormir, se concentrer et souffler</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Emotifs crée de longues vidéos d’ambiance sur une musique originale. Endormez-vous sous une aurore, travaillez près de fleurs en glitch art ou lisez à bord d’un train de nuit.">
+<meta name="description" content="Emotifs crée de longues vidéos d’ambiance sur une musique originale. Endormez-vous sous une aurore, travaillez près de fleurs en glitch art, lisez à bord d’un train de nuit ou rêvez devant la mer d’un autre monde.">
 <link rel="canonical" href="https://emotifs.com/fr/">
 <link rel="alternate" hreflang="en" href="https://emotifs.com/"><link rel="alternate" hreflang="fr" href="https://emotifs.com/fr/"><link rel="alternate" hreflang="x-default" href="https://emotifs.com/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://emotifs.com/fr/">
@@ -26,6 +26,7 @@ svg .mark{fill:none;stroke:currentColor;stroke-width:5.6;stroke-linecap:round;st
 .film::after{content:"";position:absolute;inset:0;background:radial-gradient(65% 42% at 50% 45%,rgba(6,8,18,.62),transparent),linear-gradient(rgba(6,8,18,.5),transparent 22%,transparent 58%,rgba(6,8,18,.86))}
 .film::after{transition:opacity .6s}
 .film[data-w=aurora]::after{background:radial-gradient(48% 30% at 50% 46%,rgba(6,8,18,.42),transparent),linear-gradient(rgba(6,8,18,.28),transparent 20%,transparent 66%,rgba(6,8,18,.8))}
+.film[data-w=sea]::after{background:radial-gradient(56% 34% at 50% 46%,rgba(44,32,88,.6),transparent),linear-gradient(rgba(34,30,78,.42),transparent 22%,transparent 62%,rgba(8,14,34,.8))}
 .rings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .rings circle{fill:none;stroke:var(--ivory);stroke-width:1.5}
 
@@ -83,7 +84,7 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--ivory);te
 @media (max-width:760px){
  .home svg{width:50px;height:50px}.home span{font-size:19px}
  .dock{grid-template-columns:1fr;gap:4px;justify-items:center}
- .worlds{gap:0;width:100%;justify-content:space-between}.worlds button{font-size:clamp(20px,5.9vw,26px)}
+ .worlds{gap:0;width:100%;justify-content:space-between}.worlds button{font-size:clamp(15px,4.75vw,26px)}
  .tools{gap:16px;margin:0}.tools:has(.ask){gap:4px}
  .about{grid-template-columns:1fr}.about div{font-size:18px}
 }
@@ -101,7 +102,7 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--ivory);te
  .film[data-w=train]{background:url(/emotifs/train.jpg?v=4) 50%/contain no-repeat,linear-gradient(#4e4538,#4e4636,#4c4434,#4a4134,#483f32,#463e30,#443c2f,#433b2e,#413a2d,#40382d,#3e362b,#3e352a,#3d352a,#3c3429,#3b3328,#3b3328,#3a3228) 0 0/50.1% 100% no-repeat,linear-gradient(#40382e,#3e362c,#3f372c,#3e362c,#3d352b,#3d342a,#3c342a,#3c332a,#3a3228,#393127,#383026,#372f26,#362f26,#352e26,#352e26,#352e25,#352e25) 100% 0/50% 100% no-repeat}
  .film[data-w=train] video{object-fit:contain}
 }
-@media (max-height:600px) and (min-width:540px) and (max-width:759px){#snd.ask span{max-width:0;opacity:0;margin:0}}
+@media (max-height:600px) and (min-width:540px) and (max-width:759px){.worlds{gap:14px}.worlds button{font-size:18px}#snd.ask span{max-width:0;opacity:0;margin:0}}
 @media (prefers-reduced-motion:reduce){#snd span{transition:none}.intro *{animation:none!important}.intro .drop{opacity:0}.title,.worlds button{transition:none}}
 </style></head>
 <body class="opening">
@@ -110,11 +111,12 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--ivory);te
  <div class="film" data-w="aurora"><video muted loop playsinline preload="none" poster="/emotifs/aurora.jpg?v=4" src="/emotifs/aurora.mp4?v=4" data-hd="/emotifs/aurora-1080.mp4?v=4" style="object-position:75% 50%"></video></div>
  <div class="film" data-w="soft"><video muted loop playsinline preload="none" src="/emotifs/soft.mp4?v=3"></video></div>
  <div class="film" data-w="train"><video muted loop playsinline preload="none" src="/emotifs/train.mp4?v=3" data-hd="/emotifs/train-1080.mp4?v=4"></video></div>
+ <div class="film" data-w="sea"><video muted loop playsinline preload="none" src="/emotifs/sea.mp4?v=4" data-hd="/emotifs/sea-1080.mp4?v=4" style="object-position:62% 50%"></video></div>
  <svg class="rings" aria-hidden="true"></svg>
  <div class="home" role="img" aria-label="Emotifs"><svg viewBox="42 42 116 116" aria-hidden="true"><g class="mark"><path d="M83.5 100H116.5A16.5 16.5 0 1 0 111.67 111.67"/><circle cx="100" cy="100" r="33"/><circle cx="100" cy="100" r="49.5"/></g></svg><span aria-hidden="true">EMOTIFS</span></div>
  <div class="title mist" aria-live="polite"><h1>Aurora</h1><p>Un lac gelé à la tombée de la nuit</p><p>8 heures, pour un sommeil profond</p></div>
  <div class="dock">
-  <div class="worlds" role="group" aria-label="Mondes"><button data-w="aurora" aria-pressed="true">Aurora</button><button data-w="soft" aria-pressed="false">Soft Error</button><button data-w="train" aria-pressed="false">Night Train</button></div>
+  <div class="worlds" role="group" aria-label="Mondes"><button data-w="aurora" aria-pressed="true">Aurora</button><button data-w="soft" aria-pressed="false">Soft Error</button><button data-w="train" aria-pressed="false">Night Train</button><button data-w="sea" aria-pressed="false">Second Sea</button></div>
   <div class="tools"><button id="snd" class="ask" aria-pressed="false" aria-label="Écouter avec le son" title="Activer le son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5z"/><path class="on" d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M15.8 9.8l4.4 4.4M20.2 9.8l-4.4 4.4"/></svg><span aria-hidden="true">Écouter avec le son</span></button><button id="mov" aria-pressed="true" aria-label="Image animée" title="Mettre l’image en pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M9 6v12M15 6v12"/><path class="off" d="M8 5.5v13l10.5-6.5z"/></svg></button><button id="scr" aria-pressed="false" aria-label="Plein écran" title="Plein écran"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="off" d="M4.5 9V4.5H9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15"/><path class="on" d="M9 4.5V9H4.5M19.5 9H15V4.5M15 19.5V15h4.5M4.5 15H9v4.5"/></svg></button></div>
  </div>
  <div class="intro" aria-hidden="true"><svg viewBox="0 0 200 200"><circle class="drop" cx="100" cy="100" r="5"/><g class="g"><path class="mark" d="M83.5 100H116.5A16.5 16.5 0 1 0 111.67 111.67"/></g><g class="g"><circle class="mark" cx="100" cy="100" r="33"/></g><g class="g"><circle class="mark" cx="100" cy="100" r="49.5"/></g></svg></div>
@@ -125,7 +127,7 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--ivory);te
 <footer><span>© 2026 Emotifs</span><a href="/fr/confidentialite/">Confidentialité</a><nav aria-label="Langue"><a href="/" hreflang="en" lang="en">English</a></nav></footer>
 <audio id="au" loop preload="none"></audio>
 <script>
-const W={aurora:["Aurora","Un lac gelé à la tombée de la nuit","8 heures, pour un sommeil profond"],soft:["Soft Error","Des fleurs dans une mémoire défaillante","3 heures, pour se concentrer à toute heure"],train:["Night Train","Tokyo sous la pluie","3 heures, pour étudier et décompresser"]};
+const W={aurora:["Aurora","Un lac gelé à la tombée de la nuit","8 heures, pour un sommeil profond"],soft:["Soft Error","Des fleurs dans une mémoire défaillante","3 heures, pour se concentrer à toute heure"],train:["Night Train","Tokyo sous la pluie","3 heures, pour étudier et décompresser"],sea:["Second Sea","Une marée tranquille sur un autre monde","3 heures, pour se concentrer et rêver"]};
 const $=s=>document.querySelector(s),stage=$(".stage"),title=$(".title"),rings=$(".rings"),au=$("#au"),snd=$("#snd"),mov=$("#mov");
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 let now=null,z=0,moving=!calm,sound=false,turn=0;
