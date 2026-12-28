@@ -7,7 +7,7 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://emotifs.com/">
 <meta property="og:title" content="Emotifs: ambient worlds for sleep, focus and quiet">
 <meta property="og:description" content="Long, slow ambient videos with original music.">
-<meta property="og:image" content="https://emotifs.com/emotifs/train.jpg?v=3"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://emotifs.com/emotifs/train.jpg?v=4"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0d1c">
 <link rel="icon" href="/emotifs/icon.svg" type="image/svg+xml">
 <style>
@@ -98,7 +98,7 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--ivory);te
 }
 /* On screens wider than the picture, show the whole train window and carry the carriage wall out to the sides. */
 @media (min-aspect-ratio:16/9){
- .film[data-w=train]{background:url(/emotifs/train.jpg?v=3) 50%/contain no-repeat,linear-gradient(#4e4538,#4e4636,#4c4434,#4a4134,#483f32,#463e30,#443c2f,#433b2e,#413a2d,#40382d,#3e362b,#3e352a,#3d352a,#3c3429,#3b3328,#3b3328,#3a3228) 0 0/50.1% 100% no-repeat,linear-gradient(#40382e,#3e362c,#3f372c,#3e362c,#3d352b,#3d342a,#3c342a,#3c332a,#3a3228,#393127,#383026,#372f26,#362f26,#352e26,#352e26,#352e25,#352e25) 100% 0/50% 100% no-repeat}
+ .film[data-w=train]{background:url(/emotifs/train.jpg?v=4) 50%/contain no-repeat,linear-gradient(#4e4538,#4e4636,#4c4434,#4a4134,#483f32,#463e30,#443c2f,#433b2e,#413a2d,#40382d,#3e362b,#3e352a,#3d352a,#3c3429,#3b3328,#3b3328,#3a3228) 0 0/50.1% 100% no-repeat,linear-gradient(#40382e,#3e362c,#3f372c,#3e362c,#3d352b,#3d342a,#3c342a,#3c332a,#3a3228,#393127,#383026,#372f26,#362f26,#352e26,#352e26,#352e25,#352e25) 100% 0/50% 100% no-repeat}
  .film[data-w=train] video{object-fit:contain}
 }
 @media (max-height:600px) and (min-width:540px) and (max-width:759px){#snd.ask span{max-width:0;opacity:0;margin:0}}
@@ -107,9 +107,9 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--ivory);te
 <body class="opening">
 <main>
 <section class="stage" aria-label="Choose a world">
- <div class="film" data-w="aurora"><video muted loop playsinline preload="none" poster="/emotifs/aurora.jpg?v=3" src="/emotifs/aurora.mp4?v=3" style="object-position:75% 50%"></video></div>
+ <div class="film" data-w="aurora"><video muted loop playsinline preload="none" poster="/emotifs/aurora.jpg?v=4" src="/emotifs/aurora.mp4?v=4" data-hd="/emotifs/aurora-1080.mp4?v=4" style="object-position:75% 50%"></video></div>
  <div class="film" data-w="soft"><video muted loop playsinline preload="none" src="/emotifs/soft.mp4?v=3"></video></div>
- <div class="film" data-w="train"><video muted loop playsinline preload="none" src="/emotifs/train.mp4?v=3"></video></div>
+ <div class="film" data-w="train"><video muted loop playsinline preload="none" src="/emotifs/train.mp4?v=3" data-hd="/emotifs/train-1080.mp4?v=4"></video></div>
  <svg class="rings" aria-hidden="true"></svg>
  <div class="home" role="img" aria-label="Emotifs"><svg viewBox="42 42 116 116" aria-hidden="true"><g class="mark"><path d="M83.5 100H116.5A16.5 16.5 0 1 0 111.67 111.67"/><circle cx="100" cy="100" r="33"/><circle cx="100" cy="100" r="49.5"/></g></svg><span aria-hidden="true">EMOTIFS</span></div>
  <div class="title mist" aria-live="polite"><h1>Aurora</h1><p>A frozen lake at nightfall</p><p>8 hours, for deep sleep</p></div>
@@ -130,7 +130,9 @@ const $=s=>document.querySelector(s),stage=$(".stage"),title=$(".title"),rings=$
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 let now=null,z=0,moving=!calm,sound=false,turn=0;
 const film=w=>$(`.film[data-w=${w}]`);
-function run(v){if(moving)v.play().catch(e=>{if(e.name==="AbortError")return;moving=false;label()})}
+/* Computers and tablets get the sharper loop; phones and data savers keep the light one, which is also the fallback. */
+if(Math.min(screen.width,screen.height)>=700&&!(navigator.connection&&navigator.connection.saveData))document.querySelectorAll("video[data-hd]").forEach(v=>{const sd=v.src;v.addEventListener("error",()=>{v.src=sd;if(now&&film(now)===v.parentNode)run(v)},{once:true});v.src=v.dataset.hd});
+function run(v){if(moving)v.play().catch(e=>{if(e.name==="AbortError"||(e.name==="NotSupportedError"&&v.dataset.hd))return;moving=false;label()})}
 function tip(b,on,t){b.setAttribute("aria-pressed",on);b.title=t}
 function label(){tip(mov,moving,moving?"Pause picture":"Play picture");tip(snd,sound,sound?"Turn sound off":"Turn sound on")}
 let ramp;
@@ -139,7 +141,7 @@ function play(){clearInterval(ramp);au.src="/emotifs/"+now+".mp3?v=3";au.volume=
 function show(w,x,y){
  if(w===now)return;const id=++turn,old=now,f=film(w),v=f.firstElementChild;now=w;
  document.querySelectorAll(".worlds button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===w));
- v.poster="/emotifs/"+w+".jpg?v=3";f.style.zIndex=0;if(old)film(old).style.zIndex=-1;run(v);if(sound)play();
+ v.poster="/emotifs/"+w+".jpg?v=4";f.style.zIndex=0;if(old)film(old).style.zIndex=-1;run(v);if(sound)play();
  stage.style.isolation="isolate";
  title.classList.add("mist");
  setTimeout(()=>{if(id!==turn)return;const e=title.children;W[w].forEach((t,i)=>e[i].textContent=t);title.classList.remove("mist")},old?650:900);
