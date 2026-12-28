@@ -92,6 +92,11 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--ivory);te
  .worlds{width:auto;gap:clamp(18px,3.4vw,40px);justify-content:start}.worlds button{font-size:22px}.tools{gap:4px}
  .intro svg{width:min(200px,50vh)}
 }
+/* On screens wider than the picture, show the whole train window and carry the carriage wall out to the sides. */
+@media (min-aspect-ratio:16/9){
+ .film[data-w=train]{background:url(/emotifs/train.jpg?v=2) 50%/contain no-repeat,linear-gradient(#4e4538,#4e4636,#4c4434,#4a4134,#483f32,#463e30,#443c2f,#433b2e,#413a2d,#40382d,#3e362b,#3e352a,#3d352a,#3c3429,#3b3328,#3b3328,#3a3228) 0 0/50.1% 100% no-repeat,linear-gradient(#40382e,#3e362c,#3f372c,#3e362c,#3d352b,#3d342a,#3c342a,#3c332a,#3a3228,#393127,#383026,#372f26,#362f26,#352e26,#352e26,#352e25,#352e25) 100% 0/50% 100% no-repeat}
+ .film[data-w=train] video{object-fit:contain}
+}
 @media (prefers-reduced-motion:reduce){.intro *{animation:none!important}.intro .drop{opacity:0}.title,.worlds button{transition:none}}
 </style></head>
 <body class="opening">
