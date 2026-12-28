@@ -48,6 +48,10 @@ svg .mark{fill:none;stroke:currentColor;stroke-width:5.6;stroke-linecap:round;st
 .tools button{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;opacity:.86;transition:background .3s,opacity .3s}
 @media (hover:hover){.tools button:hover{opacity:1;background:rgba(251,246,235,.16)}}
 .tools svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 6px rgba(6,8,18,.7))}
+.tools #snd{width:auto;min-width:48px;padding:0 11px;display:flex;align-items:center;border-radius:24px}
+.tools #snd svg{flex:none}
+#snd span{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;font-size:17px;line-height:1.4;text-shadow:0 1px 10px rgba(6,8,18,.8);transition:max-width .7s,opacity .4s,margin .7s}
+#snd.ask span{max-width:11em;opacity:1;margin-left:9px}
 .tools [aria-pressed=false] .on,.tools [aria-pressed=true] .off{display:none}
 
 .intro{position:absolute;z-index:4;inset:0;display:grid;place-items:center;pointer-events:none;transition:opacity .7s}
@@ -80,7 +84,7 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--ivory);te
  .home svg{width:50px;height:50px}.home span{font-size:19px}
  .dock{grid-template-columns:1fr;gap:4px;justify-items:center}
  .worlds{gap:0;width:100%;justify-content:space-between}.worlds button{font-size:clamp(20px,5.9vw,26px)}
- .tools{gap:16px;margin:0}
+ .tools{gap:16px;margin:0}.tools:has(.ask){gap:4px}
  .about{grid-template-columns:1fr}.about div{font-size:18px}
 }
 @media (max-height:600px) and (min-width:540px){
@@ -97,7 +101,8 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--ivory);te
  .film[data-w=train]{background:url(/emotifs/train.jpg?v=3) 50%/contain no-repeat,linear-gradient(#4e4538,#4e4636,#4c4434,#4a4134,#483f32,#463e30,#443c2f,#433b2e,#413a2d,#40382d,#3e362b,#3e352a,#3d352a,#3c3429,#3b3328,#3b3328,#3a3228) 0 0/50.1% 100% no-repeat,linear-gradient(#40382e,#3e362c,#3f372c,#3e362c,#3d352b,#3d342a,#3c342a,#3c332a,#3a3228,#393127,#383026,#372f26,#362f26,#352e26,#352e26,#352e25,#352e25) 100% 0/50% 100% no-repeat}
  .film[data-w=train] video{object-fit:contain}
 }
-@media (prefers-reduced-motion:reduce){.intro *{animation:none!important}.intro .drop{opacity:0}.title,.worlds button{transition:none}}
+@media (max-height:600px) and (min-width:540px) and (max-width:759px){#snd.ask span{max-width:0;opacity:0;margin:0}}
+@media (prefers-reduced-motion:reduce){#snd span{transition:none}.intro *{animation:none!important}.intro .drop{opacity:0}.title,.worlds button{transition:none}}
 </style></head>
 <body class="opening">
 <main>
@@ -110,7 +115,7 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--ivory);te
  <div class="title mist" aria-live="polite"><h1>Aurora</h1><p>A frozen lake at nightfall</p><p>8 hours, for deep sleep</p></div>
  <div class="dock">
   <div class="worlds" role="group" aria-label="Worlds"><button data-w="aurora" aria-pressed="true">Aurora</button><button data-w="soft" aria-pressed="false">Soft Error</button><button data-w="train" aria-pressed="false">Night Train</button></div>
-  <div class="tools"><button id="snd" aria-pressed="false" aria-label="Sound" title="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5z"/><path class="on" d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M15.8 9.8l4.4 4.4M20.2 9.8l-4.4 4.4"/></svg></button><button id="mov" aria-pressed="true" aria-label="Moving picture" title="Pause picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M9 6v12M15 6v12"/><path class="off" d="M8 5.5v13l10.5-6.5z"/></svg></button><button id="scr" aria-pressed="false" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="off" d="M4.5 9V4.5H9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15"/><path class="on" d="M9 4.5V9H4.5M19.5 9H15V4.5M15 19.5V15h4.5M4.5 15H9v4.5"/></svg></button></div>
+  <div class="tools"><button id="snd" class="ask" aria-pressed="false" aria-label="Play with sound" title="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5z"/><path class="on" d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M15.8 9.8l4.4 4.4M20.2 9.8l-4.4 4.4"/></svg><span aria-hidden="true">Play with sound</span></button><button id="mov" aria-pressed="true" aria-label="Moving picture" title="Pause picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M9 6v12M15 6v12"/><path class="off" d="M8 5.5v13l10.5-6.5z"/></svg></button><button id="scr" aria-pressed="false" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="off" d="M4.5 9V4.5H9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15"/><path class="on" d="M9 4.5V9H4.5M19.5 9H15V4.5M15 19.5V15h4.5M4.5 15H9v4.5"/></svg></button></div>
  </div>
  <div class="intro" aria-hidden="true"><svg viewBox="0 0 200 200"><circle class="drop" cx="100" cy="100" r="5"/><g class="g"><path class="mark" d="M83.5 100H116.5A16.5 16.5 0 1 0 111.67 111.67"/></g><g class="g"><circle class="mark" cx="100" cy="100" r="33"/></g><g class="g"><circle class="mark" cx="100" cy="100" r="49.5"/></g></svg></div>
 </section>
@@ -128,7 +133,9 @@ const film=w=>$(`.film[data-w=${w}]`);
 function run(v){if(moving)v.play().catch(e=>{if(e.name==="AbortError")return;moving=false;label()})}
 function tip(b,on,t){b.setAttribute("aria-pressed",on);b.title=t}
 function label(){tip(mov,moving,moving?"Pause picture":"Play picture");tip(snd,sound,sound?"Turn sound off":"Turn sound on")}
-function play(){au.src="/emotifs/"+now+".mp3?v=3";au.play().catch(e=>{if(e.name==="AbortError")return;sound=false;label()})}
+let ramp;
+function fade(to,ms,done){clearInterval(ramp);const from=au.volume,t=performance.now();ramp=setInterval(()=>{const p=Math.min(1,(performance.now()-t)/ms);au.volume=from+(to-from)*p;if(p===1){clearInterval(ramp);if(done)done()}},40)}
+function play(){clearInterval(ramp);au.src="/emotifs/"+now+".mp3?v=3";au.volume=0;au.play().then(()=>{if(sound)fade(1,2500)}).catch(e=>{if(e.name==="AbortError")return;sound=false;label()})}
 function show(w,x,y){
  if(w===now)return;const id=++turn,old=now,f=film(w),v=f.firstElementChild;now=w;
  document.querySelectorAll(".worlds button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===w));
@@ -145,7 +152,7 @@ function show(w,x,y){
   if(p<1)requestAnimationFrame(step);else{f.style.setProperty("--r","200vmax");rings.replaceChildren();for(const k in W)if(k!==w){const o=film(k);o.style.setProperty("--r","0px");o.firstElementChild.pause()}}
  })(t0)}
 document.querySelectorAll(".worlds button").forEach(b=>b.onclick=e=>{const s=stage.getBoundingClientRect(),q=b.getBoundingClientRect();show(b.dataset.w,(e.detail?e.clientX:q.left+q.width/2)-s.left,(e.detail?e.clientY:q.top)-s.top)});
-snd.onclick=()=>{sound=!sound;sound?play():au.pause();label()};
+snd.onclick=()=>{snd.classList.remove("ask");snd.setAttribute("aria-label","Sound");sound=!sound;sound?play():fade(0,500,()=>au.pause());label()};
 mov.onclick=()=>{moving=!moving;const v=film(now).firstElementChild;moving?run(v):v.pause();label()};
 label();
 const scr=$("#scr"),root=document.documentElement,cls=document.body.classList;let full=false,idle,lock,px=0,py=0;
