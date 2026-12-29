@@ -53,6 +53,17 @@ svg .mark{fill:none;stroke:currentColor;stroke-width:5.6;stroke-linecap:round;st
 .tools #snd svg{flex:none}
 #snd span{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;font-size:17px;line-height:1.4;text-shadow:0 1px 10px rgba(6,8,18,.8);transition:max-width .7s,opacity .4s,margin .7s}
 #snd.ask span{max-width:11em;opacity:1;margin-left:9px}
+/* Volume: rises above the speaker while sound is on, and leaves after 3 s. */
+.sound{position:relative}
+#vol{position:absolute;left:calc(min(50%,24px) - 24px);bottom:calc(100% + 10px);width:48px;height:156px;border-radius:24px;background:rgba(16,18,38,.97);box-shadow:0 10px 40px rgba(6,8,18,.5);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .35s,transform .35s,visibility 0s .35s}
+#vol::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px}
+#vol.open{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .25s}
+#lvl{-webkit-appearance:none;appearance:none;position:absolute;left:50%;top:50%;width:128px;height:48px;margin:0;background:none;cursor:pointer;touch-action:none;transform:translate(-50%,-50%) rotate(-90deg);--at:calc(8px + (100% - 16px)*var(--f,.6))}
+#lvl:focus-visible{outline-offset:-6px;border-radius:24px}
+#lvl::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--ivory) var(--at),rgba(251,246,235,.28) var(--at))}
+#lvl::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--ivory) var(--at),rgba(251,246,235,.28) var(--at))}
+#lvl::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6.5px;border-radius:50%;background:var(--ivory)}
+#lvl::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--ivory)}
 .tools [aria-pressed=false] .on,.tools [aria-pressed=true] .off{display:none}
 
 /* Timer: choices open above the button; at zero the music fades and the stage goes dark until a click, tap or key. */
@@ -66,8 +77,11 @@ svg .mark{fill:none;stroke:currentColor;stroke-width:5.6;stroke-linecap:round;st
 #menu p{grid-column:1/-1;font-size:17px;color:var(--mist)}
 .tools #menu button{width:auto;height:46px;border-radius:12px;font-size:17px;opacity:1;background:rgba(251,246,235,.1)}
 .tools #menu button[aria-pressed=true]{background:var(--ivory);color:var(--night)}
+#adj{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:center}
+#adj span{font-size:20px;font-variant-numeric:tabular-nums}
+#adj button:disabled{opacity:.35;cursor:default}
 .tools #menu #off{grid-column:1/-1;background:none}
-@media (hover:hover){.tools #menu button:not([aria-pressed=true]):hover{background:rgba(251,246,235,.22)}}
+@media (hover:hover){.tools #menu button:not([aria-pressed=true],:disabled):hover{background:rgba(251,246,235,.22)}}
 .end{position:absolute;inset:0;z-index:12;display:grid;place-content:center;gap:12px;text-align:center;visibility:hidden;transition:visibility 0s 1.2s;cursor:pointer}
 .end::before{content:"";position:absolute;inset:0;background:#000;opacity:0;transition:opacity 1.2s}
 .ended .end{visibility:visible;transition:none}.ended .end::before{opacity:1;transition:opacity 8s}
@@ -136,8 +150,8 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--ivory);te
 @media (max-height:600px) and (min-width:540px) and (max-width:700px){.tools{gap:0}.tools>button{width:44px}.tools #snd,.tools #tim{min-width:44px;padding:0 9px}}
 @media (max-height:600px) and (min-width:540px) and (max-width:620px){.worlds{gap:10px}.worlds button{font-size:15px}.tools>button{width:40px}.tools #snd,.tools #tim{min-width:40px;padding:0 7px}#left{font-size:15px;margin-left:5px}}
 @media (max-width:539px){.tools #menu{right:50%;transform:translateX(50%)}}
-@media (max-height:420px){.tools #menu{padding:12px;gap:6px}.tools #menu button{height:40px}}
-@media (prefers-reduced-motion:reduce){#snd span{transition:none}.intro *{animation:none!important}.intro .drop{opacity:0}.title,.worlds button{transition:none}}
+@media (max-height:420px){.tools #menu{padding:12px;gap:6px}#adj{gap:6px}#vol{height:140px}#lvl{width:114px}.tools #menu button{height:40px}}
+@media (prefers-reduced-motion:reduce){#snd span{transition:none}.intro *{animation:none!important}.intro .drop{opacity:0}.title,.worlds button,#vol,#vol.open{transition:none}}
 /* i18n:start */
 /* Language menu */
 footer .lang{margin-left:auto;padding:0;position:relative}.lang summary{list-style:none;cursor:pointer;padding:10px 0;display:flex;align-items:center;gap:7px}.lang summary::-webkit-details-marker{display:none}
@@ -163,7 +177,7 @@ footer .lang nav>*{padding:9px 14px;border-radius:8px;color:var(--mist)}footer .
  <div class="title mist" aria-live="polite"><h1>Aurora</h1><p>Μια παγωμένη λίμνη το σούρουπο</p><p>8 ώρες, για βαθύ ύπνο</p></div>
  <div class="dock">
   <div class="worlds" role="group" aria-label="Κόσμοι"><button data-w="aurora" aria-pressed="true">Aurora</button><button data-w="soft" aria-pressed="false">Soft Error</button><button data-w="train" aria-pressed="false">Night Train</button><button data-w="sea" aria-pressed="false">Second Sea</button></div>
-  <div class="tools"><button id="snd" class="ask" aria-pressed="false" aria-label="Αναπαραγωγή με ήχο" title="Ενεργοποίηση ήχου"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5z"/><path class="on" d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M15.8 9.8l4.4 4.4M20.2 9.8l-4.4 4.4"/></svg><span aria-hidden="true">Αναπαραγωγή με ήχο</span></button><button id="tim" aria-expanded="false" aria-controls="menu" aria-label="Χρονοδιακόπτης" title="Ρύθμιση χρονοδιακόπτη"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.6 1.8M9.8 2.8h4.4"/></svg><span id="left"></span></button><div id="menu" role="group" aria-label="Χρονοδιακόπτης" hidden><p>Σβήσιμο μετά από</p><button data-m="15" aria-pressed="false">15 λεπ.</button><button data-m="30" aria-pressed="false">30 λεπ.</button><button data-m="45" aria-pressed="false">45 λεπ.</button><button data-m="60" aria-pressed="false">1 ώρα</button><button data-m="120" aria-pressed="false">2 ώρες</button><button data-m="180" aria-pressed="false">3 ώρες</button><button id="off" hidden>Ακύρωση χρονοδιακόπτη</button></div><button id="mov" aria-pressed="true" aria-label="Κινούμενη εικόνα" title="Παύση εικόνας"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M9 6v12M15 6v12"/><path class="off" d="M8 5.5v13l10.5-6.5z"/></svg></button><button id="scr" aria-pressed="false" aria-label="Πλήρης οθόνη" title="Πλήρης οθόνη"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="off" d="M4.5 9V4.5H9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15"/><path class="on" d="M9 4.5V9H4.5M19.5 9H15V4.5M15 19.5V15h4.5M4.5 15H9v4.5"/></svg></button></div>
+  <div class="tools"><div class="sound"><button id="snd" class="ask" aria-pressed="false" aria-label="Αναπαραγωγή με ήχο" title="Ενεργοποίηση ήχου"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5z"/><path class="on" d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M15.8 9.8l4.4 4.4M20.2 9.8l-4.4 4.4"/></svg><span aria-hidden="true">Αναπαραγωγή με ήχο</span></button><div id="vol"><input id="lvl" type="range" min="0" max="100" step="2" value="60" aria-label="Ένταση ήχου"></div></div><button id="tim" aria-expanded="false" aria-controls="menu" aria-label="Χρονοδιακόπτης" title="Ρύθμιση χρονοδιακόπτη"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.6 1.8M9.8 2.8h4.4"/></svg><span id="left"></span></button><div id="menu" role="group" aria-label="Χρονοδιακόπτης" hidden><p>Σβήσιμο μετά από</p><button data-m="15" aria-pressed="false">15 λεπ.</button><button data-m="30" aria-pressed="false">30 λεπ.</button><button data-m="45" aria-pressed="false">45 λεπ.</button><button data-m="60" aria-pressed="false">1 ώρα</button><button data-m="120" aria-pressed="false">2 ώρες</button><button data-m="180" aria-pressed="false">3 ώρες</button><div id="adj" hidden><button data-a="-5" aria-label="Αφαίρεση 5 λεπτών">−5 λεπ.</button><span aria-hidden="true"></span><button data-a="5" aria-label="Προσθήκη 5 λεπτών">+5 λεπ.</button></div><button id="off" hidden>Ακύρωση χρονοδιακόπτη</button></div><button id="mov" aria-pressed="true" aria-label="Κινούμενη εικόνα" title="Παύση εικόνας"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M9 6v12M15 6v12"/><path class="off" d="M8 5.5v13l10.5-6.5z"/></svg></button><button id="scr" aria-pressed="false" aria-label="Πλήρης οθόνη" title="Πλήρης οθόνη"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="off" d="M4.5 9V4.5H9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15"/><path class="on" d="M9 4.5V9H4.5M19.5 9H15V4.5M15 19.5V15h4.5M4.5 15H9v4.5"/></svg></button></div>
  </div>
  <div class="end" role="status"><strong>Ο χρόνος τελείωσε</strong><span>Κάντε κλικ ή αγγίξτε για να επιστρέψετε</span></div>
  <div class="intro" aria-hidden="true"><svg viewBox="0 0 200 200"><circle class="drop" cx="100" cy="100" r="5"/><g class="g"><path class="mark" d="M83.5 100H116.5A16.5 16.5 0 1 0 111.67 111.67"/></g><g class="g"><circle class="mark" cx="100" cy="100" r="33"/></g><g class="g"><circle class="mark" cx="100" cy="100" r="49.5"/></g></svg></div>
@@ -186,16 +200,16 @@ function tip(b,on,t){b.setAttribute("aria-pressed",on);b.title=t}
 function label(){tip(mov,moving,moving?"Παύση εικόνας":"Συνέχεια εικόνας");tip(snd,sound,sound?"Απενεργοποίηση ήχου":"Ενεργοποίηση ήχου")}
 /* Music: each file is a true loop of LOOP seconds, with one second of its own end before it and of its own start after it.
    The repeat happens inside that overlap, so there is no gap whatever padding the MP3 decoder leaves. */
-const LOOP={aurora:120,soft:120,train:120,sea:60},LEAD=1;let ac,song=null,ask=0,tune={};
+const LOOP={aurora:120,soft:120,train:120,sea:60},LEAD=1;let ac,master,song=null,ask=0,tune={};
 function load(w){if(tune.w!==w)tune={w,buf:fetch("/emotifs/"+w+".mp3?v=6").then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(b=>ac.decodeAudioData(b))};return tune.buf}
 function quiet(sec){ask++;if(!song)return;const {src,vol,from}=song,t=ac.currentTime;song=null;vol.gain.cancelScheduledValues(0);vol.gain.setValueAtTime(Math.min(1,(t-from)/2.5),t);vol.gain.linearRampToValueAtTime(0,t+sec);src.stop(t+sec+.05);
  setTimeout(()=>{if(!sound)ac.suspend()},sec*1000+200)}
 function play(){
- if(!ac){if(navigator.audioSession)navigator.audioSession.type="playback";ac=new(window.AudioContext||webkitAudioContext)()}
- ac.resume();quiet(1);const id=ask,w=now;
+ if(!ac){if(navigator.audioSession)navigator.audioSession.type="playback";ac=new(window.AudioContext||webkitAudioContext)();master=ac.createGain();master.gain.value=0;master.connect(ac.destination)}
+ ac.resume();setLevel(level);quiet(1);const id=ask,w=now;
  load(w).then(buf=>{if(id!==ask)return;const src=ac.createBufferSource(),vol=ac.createGain(),from=ac.currentTime;
   src.buffer=buf;src.loop=true;src.loopStart=LEAD;src.loopEnd=LEAD+LOOP[w];vol.gain.setValueAtTime(0,from);vol.gain.linearRampToValueAtTime(1,from+2.5);
-  src.connect(vol).connect(ac.destination);src.start(0,LEAD);song={src,vol,from}}).catch(()=>{tune={};if(id!==ask)return;sound=false;label()})}
+  src.connect(vol).connect(master);src.start(0,LEAD);song={src,vol,from}}).catch(()=>{tune={};if(id!==ask)return;sound=false;closeVol(true);label()})}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&sound&&ac&&ac.state!=="running")ac.resume()});
 function show(w,x,y){
  if(w===now)return;hold=performance.now()+5500;wake(); /* time to read the new title */
@@ -218,11 +232,29 @@ const row=$(".worlds"),more=()=>{row.classList.toggle("l",row.scrollLeft>4);row.
 function bringIn(){const b=row.querySelector("[aria-pressed=true]");if(b&&row.scrollWidth>row.clientWidth+4)row.scrollTo({left:b.offsetLeft-row.offsetLeft-(row.clientWidth-b.offsetWidth)/2,behavior:calm?"auto":"smooth"})}
 row.addEventListener("scroll",()=>{more();if(!cls.contains("idle"))wake()},{passive:true});addEventListener("resize",more);if(document.fonts)document.fonts.ready.then(more);more();
 document.querySelectorAll(".worlds button").forEach(b=>b.onclick=e=>{const s=stage.getBoundingClientRect(),q=b.getBoundingClientRect();show(b.dataset.w,(e.detail?e.clientX:q.left+q.width/2)-s.left,(e.detail?e.clientY:q.top)-s.top)});
-snd.onclick=()=>{snd.classList.remove("ask");snd.setAttribute("aria-label","Ήχος");sound=!sound;sound?play():quiet(.5);label()};
+snd.onclick=e=>{snd.classList.remove("ask");snd.setAttribute("aria-label","Ήχος");
+ if(sound&&e.detail&&ptr!=="mouse"&&!vol.classList.contains("open"))return openVol(); /* touch: the first tap brings the slider back, the next one mutes */
+ sound=!sound;if(sound){play();openVol()}else{quiet(.5);closeVol(true)}label()};
+/* Volume sits after each track's own fades, so every fade starts from the chosen level. Dragged to zero, sound turns off and the last level is kept. */
+const box=$(".sound"),vol=$("#vol"),lvl=$("#lvl");let level=60,volT,drag=false,ptr="mouse";
+try{const v=+localStorage.getItem("emotifs-volume");if(v>0&&v<=100)level=v}catch(e){}
+function paint(v){lvl.value=v;lvl.style.setProperty("--f",v/100);lvl.setAttribute("aria-valuetext",v+"%")}
+function setLevel(v){paint(v);if(master)master.gain.setTargetAtTime((v/100)**1.5,ac.currentTime,.04)}
+function openVol(){if(!sound||!menu.hidden)return;clearTimeout(volT);vol.classList.add("open");volT=setTimeout(closeVol,3000)}
+function closeVol(force){clearTimeout(volT);if(force!==true&&(drag||box.querySelector(":focus-visible")))volT=setTimeout(closeVol,3000);else vol.classList.remove("open")}
+paint(level);
+snd.addEventListener("pointerdown",e=>ptr=e.pointerType);
+box.addEventListener("pointermove",e=>{if(e.pointerType==="mouse")openVol()});
+box.addEventListener("focusin",e=>{if(e.target.matches(":focus-visible"))openVol()});
+lvl.addEventListener("pointerdown",()=>drag=true);
+["pointerup","pointercancel"].forEach(n=>addEventListener(n,()=>{if(drag){drag=false;openVol();wake()}}));
+lvl.oninput=()=>{setLevel(+lvl.value);openVol()};
+lvl.onchange=()=>{const v=+lvl.value;if(v){level=v;try{localStorage.setItem("emotifs-volume",v)}catch(e){}return}
+ sound=false;quiet(.3);if(document.activeElement===lvl)snd.focus();closeVol(true);paint(level);label()};
 mov.onclick=()=>{moving=!moving;const v=film(now).firstElementChild;moving?run(v):v.pause();label()};
 label();
 const scr=$("#scr"),root=document.documentElement,cls=document.body.classList;let full=false,idle,lock,px=0,py=0,pt=0,hold=0;
-function hide(){if(cls.contains("opening")||(!full&&scrollY>40)||$(".dock :focus-visible")||!menu.hidden)return;cls.add("idle")}
+function hide(){if(cls.contains("opening")||(!full&&scrollY>40)||$(".dock :focus-visible")||!menu.hidden||drag)return;closeVol(true);cls.add("idle")}
 function wake(ms){cls.remove("idle");clearTimeout(idle);idle=setTimeout(hide,Math.max(ms>0?ms:3500,hold-performance.now(),cls.contains("ended")?6000:0))}
 async function stayOn(){try{const l=await navigator.wakeLock.request("screen");if(full)lock=l;else l.release()}catch(e){}}
 function setFull(on){full=on;cls.toggle("full",on);tip(scr,on,on?"Έξοδος από πλήρη οθόνη":"Πλήρης οθόνη");wake();
@@ -236,18 +268,20 @@ root.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"&&!cls.contai
 addEventListener("keydown",e=>{if(e.key==="Escape"&&full&&menu.hidden)setFull(false)});
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&full)setFull(false)});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&full)stayOn()});
-const tim=$("#tim"),menu=$("#menu"),left=$("#left"),off=$("#off"),end=$(".end");let endsAt=0,tick,sleepT;
-function openMenu(on){menu.hidden=!on;tim.setAttribute("aria-expanded",on);wake()}
+const tim=$("#tim"),menu=$("#menu"),left=$("#left"),off=$("#off"),adj=$("#adj"),end=$(".end");let endsAt=0,tick,sleepT;
+function openMenu(on){if(on)closeVol(true);menu.hidden=!on;tim.setAttribute("aria-expanded",on);wake()}
 function showLeft(){const s=Math.max(0,Math.ceil((endsAt-Date.now())/1000)),h=Math.floor(s/3600),m=Math.floor(s/60)%60,p=n=>String(n).padStart(2,"0");
- left.textContent=h?h+":"+p(m)+":"+p(s%60):m+":"+p(s%60);left.classList.toggle("h",h>0);if(s<=0)finish()}
-function startTimer(sec){clearInterval(tick);endsAt=Date.now()+sec*1000;tick=setInterval(showLeft,500);tim.classList.add("run");off.hidden=false;tim.title="Ο χρονοδιακόπτης είναι ενεργός";showLeft()}
-function stopTimer(){clearInterval(tick);left.textContent="";tim.classList.remove("run");off.hidden=true;tim.title="Ρύθμιση χρονοδιακόπτη";menu.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",false))}
-function finish(){stopTimer();openMenu(false);if(document.activeElement)document.activeElement.blur();cls.add("ended");hold=performance.now()+16000;wake(); /* message stays through the 8 s fade and 8 s more */
+ left.textContent=h?h+":"+p(m)+":"+p(s%60):m+":"+p(s%60);left.classList.toggle("h",h>0);adj.children[1].textContent=left.textContent;adj.firstElementChild.disabled=s<=300;if(s<=0)finish()}
+function startTimer(sec){clearInterval(tick);endsAt=Date.now()+sec*1000;tick=setInterval(showLeft,500);tim.classList.add("run");off.hidden=adj.hidden=false;tim.title="Ο χρονοδιακόπτης είναι ενεργός";showLeft()}
+function stopTimer(){clearInterval(tick);left.textContent="";tim.classList.remove("run");off.hidden=adj.hidden=true;tim.title="Ρύθμιση χρονοδιακόπτη";menu.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",false))}
+function finish(){stopTimer();openMenu(false);closeVol(true);if(document.activeElement)document.activeElement.blur();cls.add("ended");hold=performance.now()+16000;wake(); /* message stays through the 8 s fade and 8 s more */
  if(sound){sound=false;quiet(8);label()}
  sleepT=setTimeout(()=>{film(now).firstElementChild.pause();if(lock){lock.release().catch(()=>{});lock=null}},8200)}
 function comeBack(){if(!cls.contains("ended"))return;clearTimeout(sleepT);cls.remove("ended");hold=0;run(film(now).firstElementChild);if(full&&!lock)stayOn();wake()}
 tim.onclick=()=>openMenu(menu.hidden);
-menu.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b===off)stopTimer();else{menu.querySelectorAll("[data-m]").forEach(o=>o.setAttribute("aria-pressed",o===b));startTimer(b.dataset.m*60)}openMenu(false);if(e.detail===0)tim.focus()};
+menu.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.a){endsAt+=b.dataset.a*60000;menu.querySelectorAll("[data-m]").forEach(o=>o.setAttribute("aria-pressed",false));showLeft();return wake()} /* stays open, to tap again */
+ if(b===off)stopTimer();else{menu.querySelectorAll("[data-m]").forEach(o=>o.setAttribute("aria-pressed",o===b));startTimer(b.dataset.m*60)}openMenu(false);if(e.detail===0)tim.focus()};
 end.onclick=comeBack;
 addEventListener("pointerdown",e=>{if(!menu.hidden&&!e.target.closest("#menu,#tim"))openMenu(false)});
 addEventListener("keydown",e=>{if(cls.contains("ended")){e.preventDefault();comeBack()}else if(e.key==="Escape"&&!menu.hidden){openMenu(false);tim.focus()}});
