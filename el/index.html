@@ -53,7 +53,7 @@ svg .mark{fill:none;stroke:currentColor;stroke-width:5.6;stroke-linecap:round;st
 .tools #snd svg{flex:none}
 #snd span{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;font-size:17px;line-height:1.4;text-shadow:0 1px 10px rgba(6,8,18,.8);transition:max-width .7s,opacity .4s,margin .7s}
 #snd.ask span{max-width:11em;opacity:1;margin-left:9px}
-/* Volume: rises above the speaker while sound is on, and leaves after 3 s. */
+/* Volume: rises above the speaker while sound is on, and leaves 2 s after its last use. */
 .sound{position:relative}
 #vol{position:absolute;left:calc(min(50%,24px) - 24px);bottom:calc(100% + 10px);width:48px;height:156px;border-radius:24px;background:rgba(16,18,38,.97);box-shadow:0 10px 40px rgba(6,8,18,.5);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .35s,transform .35s,visibility 0s .35s}
 #vol::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px}
@@ -235,17 +235,22 @@ row.addEventListener("scroll",()=>{more();if(!cls.contains("idle"))wake()},{pass
 document.querySelectorAll(".worlds button").forEach(b=>b.onclick=e=>{const s=stage.getBoundingClientRect(),q=b.getBoundingClientRect();show(b.dataset.w,(e.detail?e.clientX:q.left+q.width/2)-s.left,(e.detail?e.clientY:q.top)-s.top)});
 snd.onclick=e=>{snd.classList.remove("ask");snd.setAttribute("aria-label","Ήχος");
  if(sound&&e.detail&&ptr!=="mouse"&&!vol.classList.contains("open"))return openVol(); /* touch: the first tap brings the slider back, the next one mutes */
- sound=!sound;if(sound){play();openVol()}else{quiet(.5);closeVol(true)}label()};
+ sound=!sound;if(sound){play();grace=performance.now()+2500;openVol(2500)}else{quiet(.5);closeVol(true)}label()};
 /* Volume sits after each track's own fades, so every fade starts from the chosen level. Dragged to zero, sound turns off and the last level is kept. */
 const box=$(".sound"),vol=$("#vol"),lvl=$("#lvl");let level=60,volT,drag=false,ptr="mouse";
 try{const v=+localStorage.getItem("emotifs-volume");if(v>0&&v<=100)level=v}catch(e){}
 function paint(v){lvl.value=v;lvl.style.setProperty("--f",v/100);lvl.setAttribute("aria-valuetext",v+"%")}
 function setLevel(v){paint(v);if(master)master.gain.setTargetAtTime((v/100)**1.5,ac.currentTime,.04)}
-function openVol(){if(!sound||!menu.hidden)return;clearTimeout(volT);vol.classList.add("open");volT=setTimeout(closeVol,3000)}
-function closeVol(force){clearTimeout(volT);if(force!==true&&(drag||box.querySelector(":focus-visible")))volT=setTimeout(closeVol,3000);else vol.classList.remove("open")}
+function openVol(ms=2000){if(!sound||!menu.hidden)return;clearTimeout(volT);vol.classList.add("open");volT=setTimeout(closeVol,ms)}
+function closeVol(force){clearTimeout(volT);if(force!==true&&(drag||keys&&box.querySelector(":focus-visible")))volT=setTimeout(closeVol,2000);else vol.classList.remove("open")}
 paint(level);
 snd.addEventListener("pointerdown",e=>ptr=e.pointerType);
-box.addEventListener("pointermove",e=>{if(e.pointerType==="mouse")openVol()});
+/* A hand resting on the mouse must not hold the slider open: only a move of 12px or more without a pause counts. Leaving closes it sooner. */
+let keys=false,vx=0,vy=0,vt=0,grace=0; /* grace: the button shrinks on the first click and can slip out from under the mouse */
+addEventListener("keydown",()=>keys=true,true);addEventListener("pointerdown",()=>keys=false,true);
+box.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"){vx=e.clientX;vy=e.clientY;vt=e.timeStamp;openVol()}});
+box.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;if(e.timeStamp-vt>400){vx=e.clientX;vy=e.clientY}vt=e.timeStamp;if(Math.hypot(e.clientX-vx,e.clientY-vy)<12)return;vx=e.clientX;vy=e.clientY;keys=false;openVol()});
+box.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"&&vol.classList.contains("open"))openVol(Math.max(700,grace-performance.now()))});
 box.addEventListener("focusin",e=>{if(e.target.matches(":focus-visible"))openVol()});
 lvl.addEventListener("pointerdown",()=>drag=true);
 ["pointerup","pointercancel"].forEach(n=>addEventListener(n,()=>{if(drag){drag=false;openVol();wake()}}));
