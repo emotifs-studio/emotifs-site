@@ -74,8 +74,8 @@ svg .mark{fill:none;stroke:currentColor;stroke-width:5.6;stroke-linecap:round;st
 #lvl::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--ivory) var(--at),rgba(251,246,235,.28) var(--at))}
 #lvl::-webkit-slider-thumb{-webkit-appearance:none;width:var(--t);height:var(--t);margin-top:calc((3px - var(--t))/2);border-radius:50%;background:var(--ivory)}
 #lvl::-moz-range-thumb{width:var(--t);height:var(--t);border:0;border-radius:50%;background:var(--ivory)}
-/* Fingers get a taller, wider slider with a bigger knob. */
-@media (pointer:coarse){.sound{--t:22px}#vol{left:calc(min(50%,24px) - 28px);width:56px;height:200px;border-radius:28px}#lvl{width:168px}}
+/* Phones and tablets have their own volume buttons, so no slider there. */
+@media (pointer:coarse){#vol{display:none}}
 .tools [aria-pressed=false] .on,.tools [aria-pressed=true] .off{display:none}
 
 /* Timer: choices open above the button; over the last 30 s the picture and music fade, and the stage stays dark until a click, tap or key. */
@@ -269,14 +269,14 @@ function bringIn(){const b=row.querySelector("[aria-pressed=true]");if(b&&row.sc
 row.addEventListener("scroll",()=>{more();if(!cls.contains("idle"))wake()},{passive:true});addEventListener("resize",more);if(document.fonts)document.fonts.ready.then(more);more();
 document.querySelectorAll(".worlds button").forEach(b=>b.onclick=e=>{const s=stage.getBoundingClientRect(),q=b.getBoundingClientRect();show(b.dataset.w,(e.detail?e.clientX:q.left+q.width/2)-s.left,(e.detail?e.clientY:q.top)-s.top)});
 snd.onclick=e=>{snd.classList.remove("ask");snd.setAttribute("aria-label","Ήχος");
- if(sound&&e.detail&&ptr!=="mouse"&&!vol.classList.contains("open"))return openVol(); /* touch: the first tap brings the slider back, the next one mutes */
+ if(!touch&&sound&&e.detail&&ptr!=="mouse"&&!vol.classList.contains("open"))return openVol(); /* touch on a computer: the first tap brings the slider back, the next one mutes */
  sound=!sound;if(sound){play();grace=performance.now()+2500;openVol(2500)}else{quiet(.5);closeVol(true)}label()};
 /* Volume sits after each track's own fades, so every fade starts from the chosen level. Dragged to zero, sound turns off and the last level is kept. */
-const box=$(".sound"),vol=$("#vol"),lvl=$("#lvl");let level=60,volT,drag=false,ptr="mouse";
-try{const v=+localStorage.getItem("emotifs-volume");if(v>0&&v<=100)level=v}catch(e){}
+const box=$(".sound"),vol=$("#vol"),lvl=$("#lvl"),touch=matchMedia("(pointer:coarse)").matches;let level=touch?100:60,volT,drag=false,ptr="mouse";
+try{const v=+localStorage.getItem("emotifs-volume");if(!touch&&v>0&&v<=100)level=v}catch(e){}
 function paint(v){lvl.value=v;lvl.style.setProperty("--f",v/100);lvl.setAttribute("aria-valuetext",v+"%")}
 function setLevel(v){paint(v);if(master)master.gain.setTargetAtTime((v/100)**1.5,ac.currentTime,.04)}
-function openVol(ms=2000){if(!sound||!menu.hidden)return;clearTimeout(volT);vol.classList.add("open");volT=setTimeout(closeVol,ms)}
+function openVol(ms=2000){if(touch||!sound||!menu.hidden)return;clearTimeout(volT);vol.classList.add("open");volT=setTimeout(closeVol,ms)}
 function closeVol(force){clearTimeout(volT);if(force!==true&&(drag||keys&&box.querySelector(":focus-visible")))volT=setTimeout(closeVol,2000);else vol.classList.remove("open")}
 paint(level);
 snd.addEventListener("pointerdown",e=>ptr=e.pointerType);
