@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="el"><head><meta charset="utf-8"><title>Emotifs: ατμοσφαιρικοί κόσμοι για ύπνο, συγκέντρωση και ηρεμία</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Το Emotifs δημιουργεί μεγάλα, αργά ατμοσφαιρικά βίντεο με πρωτότυπη μουσική. Κοιμηθείτε κάτω από το βόρειο σέλας, δουλέψτε δίπλα σε λουλούδια glitch art, διαβάστε σε ένα νυχτερινό τρένο ή ονειρευτείτε μπροστά στη θάλασσα ενός άλλου κόσμου.">
+<link rel="canonical" href="https://emotifs.com/el/">
+<link rel="alternate" hreflang="en" href="https://emotifs.com/"><link rel="alternate" hreflang="fr" href="https://emotifs.com/fr/"><link rel="alternate" hreflang="es" href="https://emotifs.com/es/"><link rel="alternate" hreflang="pt" href="https://emotifs.com/pt/"><link rel="alternate" hreflang="it" href="https://emotifs.com/it/"><link rel="alternate" hreflang="el" href="https://emotifs.com/el/"><link rel="alternate" hreflang="ja" href="https://emotifs.com/ja/"><link rel="alternate" hreflang="x-default" href="https://emotifs.com/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://emotifs.com/el/">
+<meta property="og:title" content="Emotifs: ατμοσφαιρικοί κόσμοι για ύπνο, συγκέντρωση και ηρεμία">
+<meta property="og:description" content="Μεγάλα, αργά ατμοσφαιρικά βίντεο με πρωτότυπη μουσική.">
+<meta property="og:image" content="https://emotifs.com/emotifs/train.jpg?v=4"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0d1c">
+<link rel="icon" href="/emotifs/icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Italiana;src:url(/emotifs/italiana.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Jost;src:url(/emotifs/jost.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{color-scheme:dark;--ivory:#fbf6eb;--mist:#cfcbc2;--night:#0a0d1c;--dusk:#2b3668;--gut:clamp(20px,4vw,56px)}
+*{box-sizing:border-box;margin:0;min-width:0}
+body{background:var(--night);color:var(--ivory);font:18px/1.55 Jost,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--ivory);outline-offset:6px;border-radius:2px}
+svg .mark{fill:none;stroke:currentColor;stroke-width:5.6;stroke-linecap:round;stroke-linejoin:round}
+
+.stage{position:relative;height:100vh;height:100svh;min-height:540px;overflow:hidden;background:radial-gradient(80% 70% at 50% 45%,var(--dusk),var(--night));touch-action:pan-y}
+.film{position:absolute;inset:0;clip-path:circle(var(--r,0px) at var(--x,50%) var(--y,42%))}
+.film video{width:100%;height:100%;object-fit:cover;display:block}
+.film::after{content:"";position:absolute;inset:0;background:radial-gradient(65% 42% at 50% 45%,rgba(6,8,18,.62),transparent),linear-gradient(rgba(6,8,18,.5),transparent 22%,transparent 58%,rgba(6,8,18,.86))}
+.film::after{transition:opacity .6s}
+.film[data-w=aurora]::after{background:radial-gradient(48% 30% at 50% 46%,rgba(6,8,18,.42),transparent),linear-gradient(rgba(6,8,18,.28),transparent 20%,transparent 66%,rgba(6,8,18,.8))}
+.film[data-w=sea]::after{background:radial-gradient(56% 34% at 50% 46%,rgba(44,32,88,.6),transparent),linear-gradient(rgba(34,30,78,.42),transparent 22%,transparent 62%,rgba(8,14,34,.8))}
+.rings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rings circle{fill:none;stroke:var(--ivory);stroke-width:1.5}
+
+.home{position:absolute;z-index:3;top:max(20px,env(safe-area-inset-top));left:0;right:0;display:grid;justify-items:center;gap:2px;pointer-events:none}
+.home svg{width:58px;height:58px}
+.home span{font:400 21px/1 Italiana,serif;letter-spacing:.2em;margin-right:-.2em}
+
+.title{position:absolute;z-index:2;left:var(--gut);right:var(--gut);top:46%;transform:translateY(-50%);text-align:center;text-shadow:0 1px 24px rgba(6,8,18,.7);transition:opacity .5s,filter .5s}
+.title.mist{opacity:0;filter:blur(12px)}
+.title h1{font:400 clamp(56px,13vw,168px)/.98 Italiana,serif;text-wrap:balance}
+.title p{font-size:clamp(18px,1.7vw,23px);margin-top:16px}
+.title p+p{margin-top:2px}
+
+.dock{position:absolute;z-index:3;left:var(--gut);right:var(--gut);bottom:max(24px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px}
+.worlds{display:flex;gap:clamp(20px,3.4vw,52px)}
+.worlds button{font:400 clamp(22px,2.3vw,32px)/1.1 Italiana,serif;padding:12px 0;opacity:.72;white-space:nowrap;background:linear-gradient(var(--ivory),var(--ivory)) 0 calc(100% - 6px)/0 1.5px no-repeat;transition:background-size .7s,opacity .3s}
+.worlds button:hover{opacity:1}
+.worlds [aria-pressed=true]{opacity:1;background-size:100% 1.5px}
+.tools{display:flex;gap:8px;margin-right:-12px}
+.tools button{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;opacity:.86;transition:background .3s,opacity .3s}
+@media (hover:hover){.tools button:hover{opacity:1;background:rgba(251,246,235,.16)}}
+.tools svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 6px rgba(6,8,18,.7))}
+.tools #snd{width:auto;min-width:48px;padding:0 11px;display:flex;align-items:center;border-radius:24px}
+.tools #snd svg{flex:none}
+#snd span{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;font-size:17px;line-height:1.4;text-shadow:0 1px 10px rgba(6,8,18,.8);transition:max-width .7s,opacity .4s,margin .7s}
+#snd.ask span{max-width:11em;opacity:1;margin-left:9px}
+.tools [aria-pressed=false] .on,.tools [aria-pressed=true] .off{display:none}
+
+/* Timer: choices open above the button; at zero the music fades and the stage goes dark until a click, tap or key. */
+.tools{position:relative}
+.tools #tim{width:auto;min-width:48px;padding:0 11px;display:flex;align-items:center;border-radius:24px}
+#tim svg{flex:none}
+#left{font-size:17px;line-height:1.4;margin-left:8px;min-width:2.6em;text-align:left;font-variant-numeric:tabular-nums;text-shadow:0 1px 10px rgba(6,8,18,.8)}
+#left:empty{display:none}#left.h{min-width:3.7em}
+.tools #menu{position:absolute;right:0;bottom:calc(100% + 10px);width:288px;padding:16px;border-radius:18px;background:rgba(16,18,38,.97);box-shadow:0 10px 40px rgba(6,8,18,.5);display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.tools #menu[hidden],#menu [hidden]{display:none}
+#menu p{grid-column:1/-1;font-size:17px;color:var(--mist)}
+.tools #menu button{width:auto;height:46px;border-radius:12px;font-size:17px;opacity:1;background:rgba(251,246,235,.1)}
+.tools #menu button[aria-pressed=true]{background:var(--ivory);color:var(--night)}
+.tools #menu #off{grid-column:1/-1;background:none}
+@media (hover:hover){.tools #menu button:not([aria-pressed=true]):hover{background:rgba(251,246,235,.22)}}
+.end{position:absolute;inset:0;z-index:12;display:grid;place-content:center;gap:12px;text-align:center;visibility:hidden;transition:visibility 0s 1.2s;cursor:pointer}
+.end::before{content:"";position:absolute;inset:0;background:#000;opacity:0;transition:opacity 1.2s}
+.ended .end{visibility:visible;transition:none}.ended .end::before{opacity:1;transition:opacity 8s}
+.ended .title,.ended .home,.ended .dock{opacity:0;pointer-events:none;transition:opacity .7s}
+.end strong{font:400 clamp(40px,7vw,72px)/1.1 Italiana,serif}.end span{font-size:18px;color:var(--mist)}
+.end>*{position:relative;opacity:0;transition:opacity .4s;text-shadow:0 2px 24px rgba(6,8,18,.7)}.ended .end>*{opacity:1;transition:opacity 1.4s 1s}.ended.idle .end{cursor:none}.ended.idle .end>*{opacity:0;transition:opacity 1.4s}
+
+.intro{position:absolute;z-index:4;inset:0;display:grid;place-items:center;pointer-events:none;transition:opacity .7s}
+.intro svg{width:min(260px,58vw);overflow:visible}
+.intro .drop{fill:var(--ivory);animation:drop .8s cubic-bezier(.6,0,1,.6) both}
+.intro .g{transform-origin:100px 100px;animation:rise 1s .75s cubic-bezier(.2,1.7,.4,1) both}
+.intro .g:nth-of-type(2){animation-delay:.9s}.intro .g:nth-of-type(3){animation-delay:1.05s}
+@keyframes drop{from{transform:translateY(-190px);opacity:0}30%{opacity:1}96%{opacity:1}to{transform:none;opacity:0}}
+@keyframes rise{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.opening .home,.opening .dock{opacity:0}
+.home,.dock{transition:opacity .9s}
+body:not(.opening) .intro{opacity:0}
+
+.about{padding:clamp(72px,11vw,150px) var(--gut);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);max-width:1360px;margin:auto}
+.about h2{font:400 clamp(40px,5.6vw,80px)/1.04 Italiana,serif;text-wrap:balance}
+.about div{display:grid;gap:20px;align-content:start;max-width:34em;color:var(--mist);font-size:20px}
+.about strong{font-weight:400;color:var(--ivory)}
+footer{padding:24px var(--gut) max(36px,env(safe-area-inset-bottom));max-width:1360px;margin:auto;color:var(--mist);display:flex;flex-wrap:wrap;gap:4px 24px;font-size:14px;color:#8f8d8b}
+footer>*{padding:10px 0}footer nav{display:flex;gap:20px;margin-left:auto;padding:0}footer nav>*{padding:10px 0}
+footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--ivory);text-decoration:underline;text-underline-offset:5px}
+
+.full{overflow:hidden}
+.full .stage{position:fixed;inset:0;height:auto;min-height:0;z-index:10}
+.idle .stage{cursor:none}
+.idle .film::after,.idle .home,.idle .dock,.idle .title{opacity:0}
+.idle .dock{pointer-events:none}
+.idle .home,.idle .dock,.idle .title{transition-duration:.5s}
+
+@media (max-width:760px){
+ .home svg{width:50px;height:50px}.home span{font-size:19px}
+ .dock{grid-template-columns:1fr;gap:4px;justify-items:center}
+ /* Phones: a swipeable row, sized so three names fit and the next one shows at the edge. */
+ .worlds{--l:0px;--r:0px;gap:5vw;width:auto;justify-self:stretch;margin:0 calc(var(--gut)*-1);padding:0 var(--gut);justify-content:safe center;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent)}
+ .worlds::-webkit-scrollbar{display:none}.worlds.l{--l:48px}.worlds.r{--r:48px}
+ .worlds button{flex:none;font-size:clamp(18px,5.9vw,26px)}
+ .tools{gap:16px;margin:0}.tools:has(.ask){gap:4px}
+ .about{grid-template-columns:1fr}.about div{font-size:18px}
+}
+@media (max-height:600px) and (min-width:540px){
+ .stage{min-height:300px}
+ .home{top:max(14px,env(safe-area-inset-top));grid-auto-flow:column;justify-content:center;align-items:center;gap:10px}
+ .home svg{width:34px;height:34px}.home span{font-size:17px}
+ .title{top:49%}.title h1{font-size:clamp(44px,19vh,96px)}.title p{font-size:clamp(16px,4.6vh,20px);margin-top:8px}.title p+p{margin-top:0}
+ .dock{grid-template-columns:1fr auto;justify-items:start;align-items:center;left:max(var(--gut),env(safe-area-inset-left));right:max(var(--gut),env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom))}
+ .worlds{width:auto;gap:clamp(18px,3.4vw,40px);justify-content:start;margin:0;padding:0;overflow:visible;-webkit-mask-image:none;mask-image:none}.worlds button{font-size:22px}.tools{gap:4px}
+ .intro svg{width:min(200px,50vh)}
+}
+/* On screens wider than the picture, show the whole train window and carry the carriage wall out to the sides. */
+@media (min-aspect-ratio:16/9){
+ .film[data-w=train]{background:url(/emotifs/train.jpg?v=4) 50%/contain no-repeat,linear-gradient(#4e4538,#4e4636,#4c4434,#4a4134,#483f32,#463e30,#443c2f,#433b2e,#413a2d,#40382d,#3e362b,#3e352a,#3d352a,#3c3429,#3b3328,#3b3328,#3a3228) 0 0/50.1% 100% no-repeat,linear-gradient(#40382e,#3e362c,#3f372c,#3e362c,#3d352b,#3d342a,#3c342a,#3c332a,#3a3228,#393127,#383026,#372f26,#362f26,#352e26,#352e26,#352e25,#352e25) 100% 0/50% 100% no-repeat}
+ .film[data-w=train] video{object-fit:contain}
+}
+@media (max-height:600px) and (min-width:540px) and (max-width:759px){.worlds{gap:14px}.worlds button{font-size:18px}#snd.ask span{max-width:0;opacity:0;margin:0}}
+/* Room for the timer on phones: the sound label gives way first. */
+@media (max-width:760px){.tools:has(.run) #snd span{max-width:0;opacity:0;margin:0}.tools:has(.run){gap:4px}}
+@media (max-width:380px){.tools:has(.ask){gap:0}}
+@media (max-width:350px){#snd.ask span{max-width:0;opacity:0;margin:0}}
+@media (max-height:600px) and (min-width:540px) and (max-width:900px){#snd.ask span{max-width:0;opacity:0;margin:0}}
+@media (max-height:600px) and (min-width:540px) and (max-width:1000px){.tools:has(.run) #snd span{max-width:0;opacity:0;margin:0}}
+@media (max-height:600px) and (min-width:540px) and (max-width:700px){.tools{gap:0}.tools>button{width:44px}.tools #snd,.tools #tim{min-width:44px;padding:0 9px}}
+@media (max-height:600px) and (min-width:540px) and (max-width:620px){.worlds{gap:10px}.worlds button{font-size:15px}.tools>button{width:40px}.tools #snd,.tools #tim{min-width:40px;padding:0 7px}#left{font-size:15px;margin-left:5px}}
+@media (max-width:539px){.tools #menu{right:50%;transform:translateX(50%)}}
+@media (max-height:420px){.tools #menu{padding:12px;gap:6px}.tools #menu button{height:40px}}
+@media (prefers-reduced-motion:reduce){#snd span{transition:none}.intro *{animation:none!important}.intro .drop{opacity:0}.title,.worlds button{transition:none}}
+/* i18n:start */
+/* Language menu */
+footer .lang{margin-left:auto;padding:0;position:relative}.lang summary{list-style:none;cursor:pointer;padding:10px 0;display:flex;align-items:center;gap:7px}.lang summary::-webkit-details-marker{display:none}
+.lang summary::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:1.3px 0 0 1.3px;transform:translateY(2px) rotate(45deg)}.lang summary:hover,.lang[open] summary{color:var(--ivory)}
+footer .lang nav{position:absolute;right:0;bottom:100%;display:grid;gap:0;margin:0;padding:8px;min-width:150px;border-radius:14px;background:rgb(22,25,48);box-shadow:0 10px 40px rgba(6,8,18,.5);font-size:16px;z-index:5}
+footer .lang nav>*{padding:9px 14px;border-radius:8px;color:var(--mist)}footer .lang nav a:hover{text-decoration:none;color:var(--ivory);background:rgba(251,246,235,.1)}footer .lang nav [aria-current]{color:var(--ivory)}
+:root:lang(ja) body{font-family:Jost,"Hiragino Sans","Yu Gothic Medium","Noto Sans JP",sans-serif;line-height:1.75}
+:root:lang(ja) :is(.about h2,.end strong,main>h1){font-family:Italiana,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif;line-height:1.35;word-break:auto-phrase}:root:lang(ja) .about h2{font-size:clamp(32px,4.2vw,60px)}:root:lang(ja) main>h1{font-size:clamp(36px,6vw,64px)}
+@font-face{font-family:EmoGreekTitle;src:url(/emotifs/greek-title.woff2) format("woff2");font-display:swap;unicode-range:U+0370-03FF}
+@font-face{font-family:EmoGreek;src:url(/emotifs/greek-text.woff2) format("woff2");font-display:swap;unicode-range:U+0370-03FF}
+:root:lang(el) body{font-family:Jost,EmoGreek,system-ui,sans-serif}:root:lang(el) :is(.about h2,.end strong,main>h1){font-family:Italiana,EmoGreekTitle,serif;line-height:1.12}:root:lang(el) .about h2{font-size:clamp(36px,4.6vw,66px)}
+/* i18n:end */
+</style></head>
+<body class="opening">
+<main>
+<section class="stage" aria-label="Επιλογή κόσμου">
+ <div class="film" data-w="aurora"><video muted loop playsinline preload="none" poster="/emotifs/aurora.jpg?v=4" src="/emotifs/aurora.mp4?v=4" data-hd="/emotifs/aurora-1080.mp4?v=4" style="object-position:75% 50%"></video></div>
+ <div class="film" data-w="soft"><video muted loop playsinline preload="none" src="/emotifs/soft.mp4?v=3"></video></div>
+ <div class="film" data-w="train"><video muted loop playsinline preload="none" src="/emotifs/train.mp4?v=3" data-hd="/emotifs/train-1080.mp4?v=4"></video></div>
+ <div class="film" data-w="sea"><video muted loop playsinline preload="none" src="/emotifs/sea.mp4?v=5" data-hd="/emotifs/sea-1080.mp4?v=5" data-qhd="/emotifs/sea-1440.mp4?v=5" style="object-position:62% 50%"></video></div>
+ <svg class="rings" aria-hidden="true"></svg>
+ <div class="home" role="img" aria-label="Emotifs"><svg viewBox="42 42 116 116" aria-hidden="true"><g class="mark"><path d="M83.5 100H116.5A16.5 16.5 0 1 0 111.67 111.67"/><circle cx="100" cy="100" r="33"/><circle cx="100" cy="100" r="49.5"/></g></svg><span aria-hidden="true">EMOTIFS</span></div>
+ <div class="title mist" aria-live="polite"><h1>Aurora</h1><p>Μια παγωμένη λίμνη το σούρουπο</p><p>8 ώρες, για βαθύ ύπνο</p></div>
+ <div class="dock">
+  <div class="worlds" role="group" aria-label="Κόσμοι"><button data-w="aurora" aria-pressed="true">Aurora</button><button data-w="soft" aria-pressed="false">Soft Error</button><button data-w="train" aria-pressed="false">Night Train</button><button data-w="sea" aria-pressed="false">Second Sea</button></div>
+  <div class="tools"><button id="snd" class="ask" aria-pressed="false" aria-label="Αναπαραγωγή με ήχο" title="Ενεργοποίηση ήχου"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5z"/><path class="on" d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M15.8 9.8l4.4 4.4M20.2 9.8l-4.4 4.4"/></svg><span aria-hidden="true">Αναπαραγωγή με ήχο</span></button><button id="tim" aria-expanded="false" aria-controls="menu" aria-label="Χρονοδιακόπτης" title="Ρύθμιση χρονοδιακόπτη"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.6 1.8M9.8 2.8h4.4"/></svg><span id="left"></span></button><div id="menu" role="group" aria-label="Χρονοδιακόπτης" hidden><p>Σβήσιμο μετά από</p><button data-m="15" aria-pressed="false">15 λεπ.</button><button data-m="30" aria-pressed="false">30 λεπ.</button><button data-m="45" aria-pressed="false">45 λεπ.</button><button data-m="60" aria-pressed="false">1 ώρα</button><button data-m="120" aria-pressed="false">2 ώρες</button><button data-m="180" aria-pressed="false">3 ώρες</button><button id="off" hidden>Ακύρωση χρονοδιακόπτη</button></div><button id="mov" aria-pressed="true" aria-label="Κινούμενη εικόνα" title="Παύση εικόνας"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M9 6v12M15 6v12"/><path class="off" d="M8 5.5v13l10.5-6.5z"/></svg></button><button id="scr" aria-pressed="false" aria-label="Πλήρης οθόνη" title="Πλήρης οθόνη"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="off" d="M4.5 9V4.5H9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15"/><path class="on" d="M9 4.5V9H4.5M19.5 9H15V4.5M15 19.5V15h4.5M4.5 15H9v4.5"/></svg></button></div>
+ </div>
+ <div class="end" role="status"><strong>Ο χρόνος τελείωσε</strong><span>Κάντε κλικ ή αγγίξτε για να επιστρέψετε</span></div>
+ <div class="intro" aria-hidden="true"><svg viewBox="0 0 200 200"><circle class="drop" cx="100" cy="100" r="5"/><g class="g"><path class="mark" d="M83.5 100H116.5A16.5 16.5 0 1 0 111.67 111.67"/></g><g class="g"><circle class="mark" cx="100" cy="100" r="33"/></g><g class="g"><circle class="mark" cx="100" cy="100" r="49.5"/></g></svg></div>
+</section>
+<section class="about"><h2>Ηλεκτρονικά μοτίβα για κάθε διάθεση</h2>
+<div><p><strong>Το Emotifs δημιουργεί μεγάλα, αργά βίντεο που τα αφήνετε να παίζουν.</strong> Βάλτε ένα σε μια οθόνη όσο κοιμάστε, δουλεύετε ή διαβάζετε, και αφήστε το να αλλάζει τόσο σταδιακά που μόλις το προσέχετε.</p><p>Κάθε κόσμος έχει τη δική του εικόνα και τη δική του μουσική, φτιαγμένες η μία για την άλλη. Χωρίς έτοιμα πλάνα και χωρίς δανεικές μουσικές.</p><p>Τα πλήρη βίντεο έρχονται σύντομα στο YouTube.</p></div></section>
+</main>
+<footer><span>© 2026 Emotifs</span><a href="/el/aporrito/">Απόρρητο</a><details class="lang"><summary aria-label="Γλώσσα: Ελληνικά">Ελληνικά</summary><nav aria-label="Γλώσσα"><a href="/" hreflang="en" lang="en">English</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/pt/" hreflang="pt" lang="pt">Português</a><a href="/it/" hreflang="it" lang="it">Italiano</a><span aria-current="true">Ελληνικά</span><a href="/ja/" hreflang="ja" lang="ja">日本語</a></nav></details></footer><script>{const d=document.querySelector(".lang");addEventListener("pointerdown",e=>{if(!d.contains(e.target))d.open=false});addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=false;d.firstElementChild.focus()}})}</script>
+<script>
+const W={aurora:["Aurora","Μια παγωμένη λίμνη το σούρουπο","8 ώρες, για βαθύ ύπνο"],soft:["Soft Error","Λουλούδια σε μια μνήμη που σβήνει","3 ώρες, για συγκέντρωση όλες τις ώρες"],train:["Night Train","Το Τόκιο στη βροχή","3 ώρες, για μελέτη και χαλάρωση"],sea:["Second Sea","Μια ήσυχη παλίρροια σε έναν άλλο κόσμο","3 ώρες, για συγκέντρωση και ονειροπόληση"]};
+const $=s=>document.querySelector(s),stage=$(".stage"),title=$(".title"),rings=$(".rings"),snd=$("#snd"),mov=$("#mov");
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let now=null,z=0,moving=!calm,sound=false,turn=0;
+const film=w=>$(`.film[data-w=${w}]`);
+/* Large computer screens get the sharpest loop that exists, other computers and tablets the 1080 one; phones and data savers keep the light one. If a loop fails, the next lighter one plays. */
+const net=navigator.connection||{},big=Math.min(screen.width,screen.height)>=700&&!net.saveData,huge=big&&screen.width*devicePixelRatio>=2400&&matchMedia("(pointer:fine)").matches;
+if(big)document.querySelectorAll("video[data-hd]").forEach(v=>{const d=v.dataset,c=[v.src];c.unshift(d.hd);if(huge&&d.qhd)c.unshift(d.qhd);let i=0;v.addEventListener("error",()=>{if(++i>=c.length)return;v.src=c[i];if(now&&film(now)===v.parentNode)run(v)});v.src=c[0]});
+function run(v){if(moving)v.play().catch(e=>{if(e.name==="AbortError"||(e.name==="NotSupportedError"&&v.dataset.hd))return;moving=false;label()})}
+function tip(b,on,t){b.setAttribute("aria-pressed",on);b.title=t}
+function label(){tip(mov,moving,moving?"Παύση εικόνας":"Συνέχεια εικόνας");tip(snd,sound,sound?"Απενεργοποίηση ήχου":"Ενεργοποίηση ήχου")}
+/* Music: each file is a true loop of LOOP seconds, with one second of its own end before it and of its own start after it.
+   The repeat happens inside that overlap, so there is no gap whatever padding the MP3 decoder leaves. */
+const LOOP={aurora:120,soft:120,train:120,sea:60},LEAD=1;let ac,song=null,ask=0,tune={};
+function load(w){if(tune.w!==w)tune={w,buf:fetch("/emotifs/"+w+".mp3?v=6").then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(b=>ac.decodeAudioData(b))};return tune.buf}
+function quiet(sec){ask++;if(!song)return;const {src,vol,from}=song,t=ac.currentTime;song=null;vol.gain.cancelScheduledValues(0);vol.gain.setValueAtTime(Math.min(1,(t-from)/2.5),t);vol.gain.linearRampToValueAtTime(0,t+sec);src.stop(t+sec+.05);
+ setTimeout(()=>{if(!sound)ac.suspend()},sec*1000+200)}
+function play(){
+ if(!ac){if(navigator.audioSession)navigator.audioSession.type="playback";ac=new(window.AudioContext||webkitAudioContext)()}
+ ac.resume();quiet(1);const id=ask,w=now;
+ load(w).then(buf=>{if(id!==ask)return;const src=ac.createBufferSource(),vol=ac.createGain(),from=ac.currentTime;
+  src.buffer=buf;src.loop=true;src.loopStart=LEAD;src.loopEnd=LEAD+LOOP[w];vol.gain.setValueAtTime(0,from);vol.gain.linearRampToValueAtTime(1,from+2.5);
+  src.connect(vol).connect(ac.destination);src.start(0,LEAD);song={src,vol,from}}).catch(()=>{tune={};if(id!==ask)return;sound=false;label()})}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&sound&&ac&&ac.state!=="running")ac.resume()});
+function show(w,x,y){
+ if(w===now)return;hold=performance.now()+5500;wake(); /* time to read the new title */
+ const id=++turn,old=now,f=film(w),v=f.firstElementChild;now=w;
+ document.querySelectorAll(".worlds button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===w));bringIn();
+ v.poster="/emotifs/"+w+".jpg?v="+(w==="sea"?5:4);f.style.zIndex=0;if(old)film(old).style.zIndex=-1;run(v);if(sound)play();
+ stage.style.isolation="isolate";
+ title.classList.add("mist");
+ setTimeout(()=>{if(id!==turn)return;const e=title.children;W[w].forEach((t,i)=>e[i].textContent=t);title.classList.remove("mist")},old?650:900);
+ const b=stage.getBoundingClientRect(),R=Math.hypot(Math.max(x,b.width-x),Math.max(y,b.height-y))+10;
+ f.style.setProperty("--x",x+"px");f.style.setProperty("--y",y+"px");
+ rings.replaceChildren();const cs=[0,1,2].map(()=>{const c=document.createElementNS("http://www.w3.org/2000/svg","circle");c.setAttribute("cx",x);c.setAttribute("cy",y);rings.append(c);return c});
+ const T=calm?1:1700,t0=performance.now();
+ (function step(t){if(id!==turn)return;const p=Math.min(1,Math.max(0,(t-t0)/T)),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,r=e*R;
+  f.style.setProperty("--r",r+"px");cs.forEach((c,i)=>{c.setAttribute("r",r*(1-.13*i));c.style.opacity=(1-p)*(.9-.28*i)});
+  if(p<1)requestAnimationFrame(step);else{f.style.setProperty("--r","200vmax");rings.replaceChildren();for(const k in W)if(k!==w){const o=film(k);o.style.setProperty("--r","0px");o.firstElementChild.pause()}}
+ })(t0)}
+/* Swipeable names: fade whichever side has more, and bring the chosen name into view. */
+const row=$(".worlds"),more=()=>{row.classList.toggle("l",row.scrollLeft>4);row.classList.toggle("r",row.scrollWidth-row.clientWidth-row.scrollLeft>4)};
+function bringIn(){const b=row.querySelector("[aria-pressed=true]");if(b&&row.scrollWidth>row.clientWidth+4)row.scrollTo({left:b.offsetLeft-row.offsetLeft-(row.clientWidth-b.offsetWidth)/2,behavior:calm?"auto":"smooth"})}
+row.addEventListener("scroll",()=>{more();if(!cls.contains("idle"))wake()},{passive:true});addEventListener("resize",more);if(document.fonts)document.fonts.ready.then(more);more();
+document.querySelectorAll(".worlds button").forEach(b=>b.onclick=e=>{const s=stage.getBoundingClientRect(),q=b.getBoundingClientRect();show(b.dataset.w,(e.detail?e.clientX:q.left+q.width/2)-s.left,(e.detail?e.clientY:q.top)-s.top)});
+snd.onclick=()=>{snd.classList.remove("ask");snd.setAttribute("aria-label","Ήχος");sound=!sound;sound?play():quiet(.5);label()};
+mov.onclick=()=>{moving=!moving;const v=film(now).firstElementChild;moving?run(v):v.pause();label()};
+label();
+const scr=$("#scr"),root=document.documentElement,cls=document.body.classList;let full=false,idle,lock,px=0,py=0,pt=0,hold=0;
+function hide(){if(cls.contains("opening")||(!full&&scrollY>40)||$(".dock :focus-visible")||!menu.hidden)return;cls.add("idle")}
+function wake(ms){cls.remove("idle");clearTimeout(idle);idle=setTimeout(hide,Math.max(ms>0?ms:3500,hold-performance.now(),cls.contains("ended")?6000:0))}
+async function stayOn(){try{const l=await navigator.wakeLock.request("screen");if(full)lock=l;else l.release()}catch(e){}}
+function setFull(on){full=on;cls.toggle("full",on);tip(scr,on,on?"Έξοδος από πλήρη οθόνη":"Πλήρης οθόνη");wake();
+ if(on){stayOn();if(root.requestFullscreen)root.requestFullscreen().catch(()=>{})}
+ else{if(lock){lock.release().catch(()=>{});lock=null}if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}}
+scr.onclick=()=>setFull(!full);
+/* Small mouse movements never bring the text back or keep it up: only a move of 40px or more without a pause counts. */
+addEventListener("pointermove",e=>{if(e.pointerType==="mouse"){if(e.timeStamp-pt>400){px=e.clientX;py=e.clientY}pt=e.timeStamp;if(Math.hypot(e.clientX-px,e.clientY-py)<40)return}px=e.clientX;py=e.clientY;wake(e.pointerType!=="mouse"||e.target.closest(".dock")?3500:1200)});
+root.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"&&!cls.contains("idle"))wake(150)});
+["pointerdown","keydown","focusin","scroll"].forEach(e=>addEventListener(e,()=>wake(),{passive:true}));
+addEventListener("keydown",e=>{if(e.key==="Escape"&&full&&menu.hidden)setFull(false)});
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&full)setFull(false)});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&full)stayOn()});
+const tim=$("#tim"),menu=$("#menu"),left=$("#left"),off=$("#off"),end=$(".end");let endsAt=0,tick,sleepT;
+function openMenu(on){menu.hidden=!on;tim.setAttribute("aria-expanded",on);wake()}
+function showLeft(){const s=Math.max(0,Math.ceil((endsAt-Date.now())/1000)),h=Math.floor(s/3600),m=Math.floor(s/60)%60,p=n=>String(n).padStart(2,"0");
+ left.textContent=h?h+":"+p(m)+":"+p(s%60):m+":"+p(s%60);left.classList.toggle("h",h>0);if(s<=0)finish()}
+function startTimer(sec){clearInterval(tick);endsAt=Date.now()+sec*1000;tick=setInterval(showLeft,500);tim.classList.add("run");off.hidden=false;tim.title="Ο χρονοδιακόπτης είναι ενεργός";showLeft()}
+function stopTimer(){clearInterval(tick);left.textContent="";tim.classList.remove("run");off.hidden=true;tim.title="Ρύθμιση χρονοδιακόπτη";menu.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",false))}
+function finish(){stopTimer();openMenu(false);if(document.activeElement)document.activeElement.blur();cls.add("ended");hold=performance.now()+16000;wake(); /* message stays through the 8 s fade and 8 s more */
+ if(sound){sound=false;quiet(8);label()}
+ sleepT=setTimeout(()=>{film(now).firstElementChild.pause();if(lock){lock.release().catch(()=>{});lock=null}},8200)}
+function comeBack(){if(!cls.contains("ended"))return;clearTimeout(sleepT);cls.remove("ended");hold=0;run(film(now).firstElementChild);if(full&&!lock)stayOn();wake()}
+tim.onclick=()=>openMenu(menu.hidden);
+menu.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b===off)stopTimer();else{menu.querySelectorAll("[data-m]").forEach(o=>o.setAttribute("aria-pressed",o===b));startTimer(b.dataset.m*60)}openMenu(false);if(e.detail===0)tim.focus()};
+end.onclick=comeBack;
+addEventListener("pointerdown",e=>{if(!menu.hidden&&!e.target.closest("#menu,#tim"))openMenu(false)});
+addEventListener("keydown",e=>{if(cls.contains("ended")){e.preventDefault();comeBack()}else if(e.key==="Escape"&&!menu.hidden){openMenu(false);tim.focus()}});
+setTimeout(()=>{document.body.classList.remove("opening");wake(6500);show("aurora",stage.clientWidth/2,stage.clientHeight/2)},calm?50:2300);
+</script><!-- Published from GitHub --></body></html>

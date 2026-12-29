@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Emotifs cria longos vídeos ambientes com música original. Adormeça sob uma aurora, trabalhe ao lado de flores em glitch art, leia em um trem noturno ou sonhe diante do mar de outro mundo.">
 <link rel="canonical" href="https://emotifs.com/pt/">
-<link rel="alternate" hreflang="en" href="https://emotifs.com/"><link rel="alternate" hreflang="fr" href="https://emotifs.com/fr/"><link rel="alternate" hreflang="es" href="https://emotifs.com/es/"><link rel="alternate" hreflang="pt" href="https://emotifs.com/pt/"><link rel="alternate" hreflang="de" href="https://emotifs.com/de/"><link rel="alternate" hreflang="ja" href="https://emotifs.com/ja/"><link rel="alternate" hreflang="x-default" href="https://emotifs.com/">
+<link rel="alternate" hreflang="en" href="https://emotifs.com/"><link rel="alternate" hreflang="fr" href="https://emotifs.com/fr/"><link rel="alternate" hreflang="es" href="https://emotifs.com/es/"><link rel="alternate" hreflang="pt" href="https://emotifs.com/pt/"><link rel="alternate" hreflang="it" href="https://emotifs.com/it/"><link rel="alternate" hreflang="el" href="https://emotifs.com/el/"><link rel="alternate" hreflang="ja" href="https://emotifs.com/ja/"><link rel="alternate" hreflang="x-default" href="https://emotifs.com/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://emotifs.com/pt/">
 <meta property="og:title" content="Emotifs: mundos ambientes para dormir, focar e desacelerar">
 <meta property="og:description" content="Longos vídeos ambientes com música original.">
@@ -145,6 +145,9 @@ footer .lang nav{position:absolute;right:0;bottom:100%;display:grid;gap:0;margin
 footer .lang nav>*{padding:9px 14px;border-radius:8px;color:var(--mist)}footer .lang nav a:hover{text-decoration:none;color:var(--ivory);background:rgba(251,246,235,.1)}footer .lang nav [aria-current]{color:var(--ivory)}
 :root:lang(ja) body{font-family:Jost,"Hiragino Sans","Yu Gothic Medium","Noto Sans JP",sans-serif;line-height:1.75}
 :root:lang(ja) :is(.about h2,.end strong,main>h1){font-family:Italiana,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif;line-height:1.35;word-break:auto-phrase}:root:lang(ja) .about h2{font-size:clamp(32px,4.2vw,60px)}:root:lang(ja) main>h1{font-size:clamp(36px,6vw,64px)}
+@font-face{font-family:EmoGreekTitle;src:url(/emotifs/greek-title.woff2) format("woff2");font-display:swap;unicode-range:U+0370-03FF}
+@font-face{font-family:EmoGreek;src:url(/emotifs/greek-text.woff2) format("woff2");font-display:swap;unicode-range:U+0370-03FF}
+:root:lang(el) body{font-family:Jost,EmoGreek,system-ui,sans-serif}:root:lang(el) :is(.about h2,.end strong,main>h1){font-family:Italiana,EmoGreekTitle,serif;line-height:1.12}:root:lang(el) .about h2{font-size:clamp(36px,4.6vw,66px)}
 /* i18n:end */
 </style></head>
 <body class="opening">
@@ -167,7 +170,7 @@ footer .lang nav>*{padding:9px 14px;border-radius:8px;color:var(--mist)}footer .
 <section class="about"><h2>Motivos eletrônicos para cada estado de espírito</h2>
 <div><p><strong>Emotifs cria vídeos longos e lentos para deixar rodando.</strong> Coloque um na tela enquanto você dorme, trabalha ou lê, e deixe que ele mude tão aos poucos que você mal perceba.</p><p>Cada mundo tem sua própria imagem e sua própria música, feitas uma para a outra. Sem vídeos de banco de imagens nem músicas emprestadas.</p><p>Os vídeos completos chegam em breve ao YouTube.</p></div></section>
 </main>
-<footer><span>© 2026 Emotifs</span><a href="/pt/privacidade/">Privacidade</a><details class="lang"><summary aria-label="Idioma: Português">Português</summary><nav aria-label="Idioma"><a href="/" hreflang="en" lang="en">English</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/es/" hreflang="es" lang="es">Español</a><span aria-current="true">Português</span><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></nav></details></footer><script>{const d=document.querySelector(".lang");addEventListener("pointerdown",e=>{if(!d.contains(e.target))d.open=false});addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=false;d.firstElementChild.focus()}})}</script>
+<footer><span>© 2026 Emotifs</span><a href="/pt/privacidade/">Privacidade</a><details class="lang"><summary aria-label="Idioma: Português">Português</summary><nav aria-label="Idioma"><a href="/" hreflang="en" lang="en">English</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/es/" hreflang="es" lang="es">Español</a><span aria-current="true">Português</span><a href="/it/" hreflang="it" lang="it">Italiano</a><a href="/el/" hreflang="el" lang="el">Ελληνικά</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></nav></details></footer><script>{const d=document.querySelector(".lang");addEventListener("pointerdown",e=>{if(!d.contains(e.target))d.open=false});addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=false;d.firstElementChild.focus()}})}</script>
 <script>
 const W={aurora:["Aurora","Um lago congelado ao anoitecer","8 horas, para dormir profundamente"],soft:["Soft Error","Flores em uma memória que falha","3 horas, para focar a qualquer hora"],train:["Night Train","Tóquio na chuva","3 horas, para estudar e relaxar"],sea:["Second Sea","Uma maré tranquila em outro mundo","3 horas, para focar e relaxar"]};
 const $=s=>document.querySelector(s),stage=$(".stage"),title=$(".title"),rings=$(".rings"),snd=$("#snd"),mov=$("#mov");

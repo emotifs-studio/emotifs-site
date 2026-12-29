@@ -13,6 +13,10 @@ footer .lang nav>*{padding:9px 14px;border-radius:8px;color:var(--mist)}footer .
 JP = """:root:lang(ja) body{font-family:Jost,"Hiragino Sans","Yu Gothic Medium","Noto Sans JP",sans-serif;line-height:1.75}
 :root:lang(ja) :is(.about h2,.end strong,main>h1){font-family:Italiana,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif;line-height:1.35;word-break:auto-phrase}:root:lang(ja) .about h2{font-size:clamp(32px,4.2vw,60px)}:root:lang(ja) main>h1{font-size:clamp(36px,6vw,64px)}
 """
+GREEK = """@font-face{font-family:EmoGreekTitle;src:url(/emotifs/greek-title.woff2) format("woff2");font-display:swap;unicode-range:U+0370-03FF}
+@font-face{font-family:EmoGreek;src:url(/emotifs/greek-text.woff2) format("woff2");font-display:swap;unicode-range:U+0370-03FF}
+:root:lang(el) body{font-family:Jost,EmoGreek,system-ui,sans-serif}:root:lang(el) :is(.about h2,.end strong,main>h1){font-family:Italiana,EmoGreekTitle,serif;line-height:1.12}:root:lang(el) .about h2{font-size:clamp(36px,4.6vw,66px)}
+"""
 CLOSE = """<script>{const d=document.querySelector(".lang");addEventListener("pointerdown",e=>{if(!d.contains(e.target))d.open=false});addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=false;d.firstElementChild.focus()}})}</script>"""
 MARK = re.compile(r"/\* i18n:start \*/.*?/\* i18n:end \*/\n", re.S)
 
@@ -30,15 +34,15 @@ def make(src, urls, table):
     s = MARK.sub("", (ROOT / src).read_text("utf-8"))
     s = one(r"<footer>.*?</footer>(<script>\{const d=.*?</script>)?", "@@FOOT@@", s)
     s = one(r'(<link rel="alternate"[^>]*>)+', "".join(f'<link rel="alternate" hreflang="{k}" href="{SITE}{urls[k]}">' for k in ORDER) + f'<link rel="alternate" hreflang="x-default" href="{SITE}{urls["en"]}">', s)
-    s = one("</style>", "/* i18n:start */\n" + CSS + JP + "/* i18n:end */\n</style>", s)
+    s = one("</style>", "/* i18n:start */\n" + CSS + JP + GREEK + "/* i18n:end */\n</style>", s)
     for i, ((a, en, b), *_) in enumerate(table):
         assert a + en + b in s, en
         s = s.replace(a + en + b, f"{a}@@{i}@@{b}")
     for l in ORDER:
         t = s
         for i, ((_, en, _), *tr) in enumerate(table):
-            v = en if l == "en" else tr[ORDER.index(l) - 1]
-            assert v and '"' not in v and len(tr) == 5, (l, en)
+            v = en if l == "en" else tr[ALL.index(l) - 1]
+            assert v and '"' not in v and len(tr) == len(ALL) - 1, (l, en)
             t = t.replace(f"@@{i}@@", v)
         t = t.replace("@@FOOT@@", footer(l, urls))
         if l != "en":
@@ -52,5 +56,5 @@ def make(src, urls, table):
         p.write_text(t, "utf-8")
 
 make("index.html", HOME, PAGE)
-make("privacy/index.html", PRIVACY, [(("<title>", "Privacy", " |"), *[PRIVACY_WORD[k] for k in ORDER[1:]]), (("<h1>", "Privacy", "</h1>"), *[PRIVACY_WORD[k] for k in ORDER[1:]])] + PRIVACY_PAGE)
+make("privacy/index.html", PRIVACY, [(("<title>", "Privacy", " |"), *[PRIVACY_WORD[k] for k in ALL[1:]]), (("<h1>", "Privacy", "</h1>"), *[PRIVACY_WORD[k] for k in ALL[1:]])] + PRIVACY_PAGE)
 print("Built", len(ORDER), "languages")
