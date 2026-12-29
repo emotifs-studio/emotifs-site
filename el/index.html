@@ -13,7 +13,7 @@
 <style>
 @font-face{font-family:Italiana;src:url(/emotifs/italiana.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Jost;src:url(/emotifs/jost.woff2) format("woff2");font-weight:400;font-display:swap}
-:root{color-scheme:dark;--ivory:#fbf6eb;--mist:#cfcbc2;--night:#0a0d1c;--dusk:#2b3668;--gut:clamp(20px,4vw,56px)}
+:root{color-scheme:dark;--ivory:#fbf6eb;--mist:#cfcbc2;--night:#0a0d1c;--dusk:#2b3668;--gut:clamp(20px,4vw,56px);-webkit-tap-highlight-color:transparent}
 *{box-sizing:border-box;margin:0;min-width:0}
 body{background:var(--night);color:var(--ivory);font:18px/1.55 Jost,system-ui,sans-serif;-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -57,16 +57,18 @@ svg .mark{fill:none;stroke:currentColor;stroke-width:5.6;stroke-linecap:round;st
 #snd span{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;font-size:17px;line-height:1.4;text-shadow:0 1px 10px rgba(6,8,18,.8);transition:max-width .7s,opacity .4s,margin .7s}
 #snd.ask span{max-width:11em;opacity:1;margin-left:9px}
 /* Volume: rises above the speaker while sound is on, and leaves 2 s after its last use. */
-.sound{position:relative}
-#vol{position:absolute;left:calc(min(50%,24px) - 24px);bottom:calc(100% + 10px);width:48px;height:156px;border-radius:24px;background:rgba(16,18,38,.97);box-shadow:0 10px 40px rgba(6,8,18,.5);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .35s,transform .35s,visibility 0s .35s}
+.sound{position:relative;--t:16px}.dock{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#vol{position:absolute;left:calc(min(50%,24px) - 24px);bottom:calc(100% + 10px);width:48px;height:156px;border-radius:24px;cursor:pointer;touch-action:none;background:rgba(16,18,38,.97);box-shadow:0 10px 40px rgba(6,8,18,.5);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .35s,transform .35s,visibility 0s .35s}
 #vol::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px}
 #vol.open{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .25s}
-#lvl{-webkit-appearance:none;appearance:none;position:absolute;left:50%;top:50%;width:128px;height:48px;margin:0;background:none;cursor:pointer;touch-action:none;transform:translate(-50%,-50%) rotate(-90deg);--at:calc(8px + (100% - 16px)*var(--f,.6))}
+#lvl{-webkit-appearance:none;appearance:none;position:absolute;left:50%;top:50%;width:128px;height:48px;margin:0;background:none;pointer-events:none;transform:translate(-50%,-50%) rotate(-90deg);--at:calc(var(--t)/2 + (100% - var(--t))*var(--f,.6))}
 #lvl:focus-visible{outline-offset:-6px;border-radius:24px}
 #lvl::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--ivory) var(--at),rgba(251,246,235,.28) var(--at))}
 #lvl::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--ivory) var(--at),rgba(251,246,235,.28) var(--at))}
-#lvl::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6.5px;border-radius:50%;background:var(--ivory)}
-#lvl::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--ivory)}
+#lvl::-webkit-slider-thumb{-webkit-appearance:none;width:var(--t);height:var(--t);margin-top:calc((3px - var(--t))/2);border-radius:50%;background:var(--ivory)}
+#lvl::-moz-range-thumb{width:var(--t);height:var(--t);border:0;border-radius:50%;background:var(--ivory)}
+/* Fingers get a taller, wider slider with a bigger knob. */
+@media (pointer:coarse){.sound{--t:22px}#vol{left:calc(min(50%,24px) - 28px);width:56px;height:200px;border-radius:28px}#lvl{width:168px}}
 .tools [aria-pressed=false] .on,.tools [aria-pressed=true] .off{display:none}
 
 /* Timer: choices open above the button; over the last 30 s the picture and music fade, and the stage stays dark until a click, tap or key. */
@@ -124,6 +126,7 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--ivory);te
  .home svg{width:50px;height:50px}.home span{font-size:19px}
  .dock{grid-template-columns:1fr;gap:4px;justify-items:center}
  /* Phones: a swipeable row, sized so three names fit and the next one shows at the edge. */
+ .worlds{transition:opacity .3s}.dock:has(#vol.open) .worlds{opacity:.2}#snd span{transition-duration:.3s,.2s,.3s}
  .worlds{gap:5vw;width:auto;justify-self:stretch;margin:0 calc(var(--gut)*-1);padding:0 var(--gut);justify-content:safe center}
  .worlds button{font-size:clamp(18px,5.9vw,26px)}
  .tools{gap:16px;margin:0}.tools:has(.ask){gap:4px}
@@ -153,7 +156,7 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--ivory);te
 @media (max-height:600px) and (min-width:540px) and (max-width:700px){.tools{gap:0}.tools>button{width:44px}.tools #snd,.tools #tim{min-width:44px;padding:0 9px}}
 @media (max-height:600px) and (min-width:540px) and (max-width:620px){.worlds{gap:10px}.worlds button{font-size:15px}.tools>button{width:40px}.tools #snd,.tools #tim{min-width:40px;padding:0 7px}#left{font-size:15px;margin-left:5px}}
 @media (max-width:539px){.tools #menu{right:50%;transform:translateX(50%)}}
-@media (max-height:420px){.tools #menu{padding:12px;gap:6px}#adj{gap:6px}#vol{height:140px}#lvl{width:114px}.tools #menu button{height:40px}}
+@media (max-height:420px){.tools #menu{padding:12px;gap:6px}#adj{gap:6px}#vol{height:152px}#lvl{width:124px}.tools #menu button{height:40px}}
 @media (prefers-reduced-motion:reduce){#snd span{transition:none}.intro *{animation:none!important}.intro .drop{opacity:0}.title,.worlds button,#vol,#vol.open{transition:none}}
 /* i18n:start */
 /* Language menu */
@@ -255,11 +258,16 @@ box.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"){vx=e.clientX
 box.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;if(e.timeStamp-vt>400){vx=e.clientX;vy=e.clientY}vt=e.timeStamp;if(Math.hypot(e.clientX-vx,e.clientY-vy)<12)return;vx=e.clientX;vy=e.clientY;keys=false;openVol()});
 box.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"&&vol.classList.contains("open"))openVol(Math.max(700,grace-performance.now()))});
 box.addEventListener("focusin",e=>{if(e.target.matches(":focus-visible"))openVol()});
-lvl.addEventListener("pointerdown",()=>drag=true);
-["pointerup","pointercancel"].forEach(n=>addEventListener(n,()=>{if(drag){drag=false;openVol();wake()}}));
+/* The whole pill takes the drag, so a finger can land anywhere on it; iPhones would otherwise need the knob itself. The range input stays for keyboards and screen readers. */
+function follow(e){const b=lvl.getBoundingClientRect(),t=parseFloat(getComputedStyle(box).getPropertyValue("--t"));setLevel(2*Math.round(50*Math.min(1,Math.max(0,(b.bottom-t/2-e.clientY)/(b.height-t)))))}
+vol.addEventListener("pointerdown",e=>{if(e.button||!e.isPrimary)return;e.preventDefault();drag=true;vol.setPointerCapture(e.pointerId);follow(e);openVol()});
+vol.addEventListener("pointermove",e=>{if(drag&&e.isPrimary)follow(e)});
+["pointerup","pointercancel"].forEach(n=>addEventListener(n,()=>{if(drag){drag=false;openVol();commit();wake()}}));
+addEventListener("pointerdown",e=>{if(!box.contains(e.target))closeVol(true)});
 lvl.oninput=()=>{setLevel(+lvl.value);openVol()};
-lvl.onchange=()=>{const v=+lvl.value;if(v){level=v;try{localStorage.setItem("emotifs-volume",v)}catch(e){}return}
- sound=false;quiet(.3);if(document.activeElement===lvl)snd.focus();closeVol(true);paint(level);label()};
+lvl.onchange=commit;
+function commit(){const v=+lvl.value;if(v){level=v;try{localStorage.setItem("emotifs-volume",v)}catch(e){}return}
+ sound=false;quiet(.3);if(document.activeElement===lvl)snd.focus();closeVol(true);paint(level);label()}
 mov.onclick=()=>{moving=!moving;const v=film(now).firstElementChild;moving?run(v):v.pause();label()};
 label();
 const scr=$("#scr"),root=document.documentElement,cls=document.body.classList;let full=false,idle,lock,px=0,py=0,pt=0,hold=0;
