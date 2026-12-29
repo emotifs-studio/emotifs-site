@@ -66,7 +66,7 @@ svg .mark{fill:none;stroke:currentColor;stroke-width:5.6;stroke-linecap:round;st
 #lvl::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--ivory)}
 .tools [aria-pressed=false] .on,.tools [aria-pressed=true] .off{display:none}
 
-/* Timer: choices open above the button; at zero the music fades and the stage goes dark until a click, tap or key. */
+/* Timer: choices open above the button; over the last 30 s the picture and music fade, and the stage stays dark until a click, tap or key. */
 .tools{position:relative}
 .tools #tim{width:auto;min-width:48px;padding:0 11px;display:flex;align-items:center;border-radius:24px}
 #tim svg{flex:none}
@@ -82,6 +82,7 @@ svg .mark{fill:none;stroke:currentColor;stroke-width:5.6;stroke-linecap:round;st
 #adj button:disabled{opacity:.35;cursor:default}
 .tools #menu #off{grid-column:1/-1;background:none}
 @media (hover:hover){.tools #menu button:not([aria-pressed=true],:disabled):hover{background:rgba(251,246,235,.22)}}
+.stage::after{content:"";position:absolute;inset:0;z-index:1;background:#000;opacity:0;pointer-events:none;transition:opacity 1.2s}.fading .stage::after{opacity:1;transition:opacity var(--rem,30s) linear}
 .end{position:absolute;inset:0;z-index:12;display:grid;place-content:center;gap:12px;text-align:center;visibility:hidden;transition:visibility 0s 1.2s;cursor:pointer}
 .end::before{content:"";position:absolute;inset:0;background:#000;opacity:0;transition:opacity 1.2s}
 .ended .end{visibility:visible;transition:none}.ended .end::before{opacity:1;transition:opacity 8s}
@@ -200,13 +201,13 @@ function tip(b,on,t){b.setAttribute("aria-pressed",on);b.title=t}
 function label(){tip(mov,moving,moving?"Παύση εικόνας":"Συνέχεια εικόνας");tip(snd,sound,sound?"Απενεργοποίηση ήχου":"Ενεργοποίηση ήχου")}
 /* Music: each file is a true loop of LOOP seconds, with one second of its own end before it and of its own start after it.
    The repeat happens inside that overlap, so there is no gap whatever padding the MP3 decoder leaves. */
-const LOOP={aurora:120,soft:120,train:120,sea:60},LEAD=1;let ac,master,song=null,ask=0,tune={};
+const LOOP={aurora:120,soft:120,train:120,sea:60},LEAD=1;let ac,master,dim,song=null,ask=0,tune={};
 function load(w){if(tune.w!==w)tune={w,buf:fetch("/emotifs/"+w+".mp3?v=6").then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(b=>ac.decodeAudioData(b))};return tune.buf}
 function quiet(sec){ask++;if(!song)return;const {src,vol,from}=song,t=ac.currentTime;song=null;vol.gain.cancelScheduledValues(0);vol.gain.setValueAtTime(Math.min(1,(t-from)/2.5),t);vol.gain.linearRampToValueAtTime(0,t+sec);src.stop(t+sec+.05);
  setTimeout(()=>{if(!sound)ac.suspend()},sec*1000+200)}
 function play(){
- if(!ac){if(navigator.audioSession)navigator.audioSession.type="playback";ac=new(window.AudioContext||webkitAudioContext)();master=ac.createGain();master.gain.value=0;master.connect(ac.destination)}
- ac.resume();setLevel(level);quiet(1);const id=ask,w=now;
+ if(!ac){if(navigator.audioSession)navigator.audioSession.type="playback";ac=new(window.AudioContext||webkitAudioContext)();master=ac.createGain();master.gain.value=0;dim=ac.createGain();master.connect(dim).connect(ac.destination)}
+ ac.resume();setLevel(level);aim();quiet(1);const id=ask,w=now;
  load(w).then(buf=>{if(id!==ask)return;const src=ac.createBufferSource(),vol=ac.createGain(),from=ac.currentTime;
   src.buffer=buf;src.loop=true;src.loopStart=LEAD;src.loopEnd=LEAD+LOOP[w];vol.gain.setValueAtTime(0,from);vol.gain.linearRampToValueAtTime(1,from+2.5);
   src.connect(vol).connect(master);src.start(0,LEAD);song={src,vol,from}}).catch(()=>{tune={};if(id!==ask)return;sound=false;closeVol(true);label()})}
@@ -255,7 +256,9 @@ mov.onclick=()=>{moving=!moving;const v=film(now).firstElementChild;moving?run(v
 label();
 const scr=$("#scr"),root=document.documentElement,cls=document.body.classList;let full=false,idle,lock,px=0,py=0,pt=0,hold=0;
 function hide(){if(cls.contains("opening")||(!full&&scrollY>40)||$(".dock :focus-visible")||!menu.hidden||drag)return;closeVol(true);cls.add("idle")}
-function wake(ms){cls.remove("idle");clearTimeout(idle);idle=setTimeout(hide,Math.max(ms>0?ms:3500,hold-performance.now(),cls.contains("ended")?6000:0))}
+/* The end message always leaves, wherever the page is scrolled and even if the mouse keeps moving. Once gone, a real move shows it again briefly. */
+function note(ms){cls.remove("idle");clearTimeout(idle);idle=setTimeout(()=>cls.add("idle"),ms)}
+function wake(ms){if(cls.contains("ended")){if(cls.contains("idle"))note(6000);return}cls.remove("idle");clearTimeout(idle);idle=setTimeout(hide,Math.max(ms>0?ms:3500,hold-performance.now()))}
 async function stayOn(){try{const l=await navigator.wakeLock.request("screen");if(full)lock=l;else l.release()}catch(e){}}
 function setFull(on){full=on;cls.toggle("full",on);tip(scr,on,on?"Έξοδος από πλήρη οθόνη":"Πλήρης οθόνη");wake();
  if(on){stayOn();if(root.requestFullscreen)root.requestFullscreen().catch(()=>{})}
@@ -271,17 +274,22 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&full)stay
 const tim=$("#tim"),menu=$("#menu"),left=$("#left"),off=$("#off"),adj=$("#adj"),end=$(".end");let endsAt=0,tick,sleepT;
 function openMenu(on){if(on)closeVol(true);menu.hidden=!on;tim.setAttribute("aria-expanded",on);wake()}
 function showLeft(){const s=Math.max(0,Math.ceil((endsAt-Date.now())/1000)),h=Math.floor(s/3600),m=Math.floor(s/60)%60,p=n=>String(n).padStart(2,"0");
- left.textContent=h?h+":"+p(m)+":"+p(s%60):m+":"+p(s%60);left.classList.toggle("h",h>0);adj.children[1].textContent=left.textContent;adj.firstElementChild.disabled=s<=300;if(s<=0)finish()}
+ left.textContent=h?h+":"+p(m)+":"+p(s%60):m+":"+p(s%60);left.classList.toggle("h",h>0);adj.children[1].textContent=left.textContent;adj.firstElementChild.disabled=s<=300;if(s<=0)finish();else setFade(s<=FADE)}
+/* The last 30 seconds: picture and music go down together and reach dark and silence at zero. More time, or timer off, brings both back. */
+const FADE=30;let fading=false;
+function setFade(on){if(on===fading)return;fading=on;if(on)stage.style.setProperty("--rem",Math.max(.1,(endsAt-Date.now())/1000)+"s");cls.toggle("fading",on);aim()}
+function aim(){if(!ac)return;const g=dim.gain,t=ac.currentTime,s=Math.max(.05,(endsAt-Date.now())/1000),v=g.value;g.cancelScheduledValues(0);
+ if(fading){g.setValueAtTime(Math.min(1,s/FADE),t);g.linearRampToValueAtTime(0,t+s)}else{g.setValueAtTime(v,t);g.setTargetAtTime(1,t,.3)}}
 function startTimer(sec){clearInterval(tick);endsAt=Date.now()+sec*1000;tick=setInterval(showLeft,500);tim.classList.add("run");off.hidden=adj.hidden=false;tim.title="Ο χρονοδιακόπτης είναι ενεργός";showLeft()}
 function stopTimer(){clearInterval(tick);left.textContent="";tim.classList.remove("run");off.hidden=adj.hidden=true;tim.title="Ρύθμιση χρονοδιακόπτη";menu.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",false))}
-function finish(){stopTimer();openMenu(false);closeVol(true);if(document.activeElement)document.activeElement.blur();cls.add("ended");hold=performance.now()+16000;wake(); /* message stays through the 8 s fade and 8 s more */
- if(sound){sound=false;quiet(8);label()}
+function finish(){stopTimer();openMenu(false);closeVol(true);if(document.activeElement)document.activeElement.blur();cls.add("ended");note(10000);
+ if(sound){sound=false;quiet(fading?.5:8);label()}
  sleepT=setTimeout(()=>{film(now).firstElementChild.pause();if(lock){lock.release().catch(()=>{});lock=null}},8200)}
-function comeBack(){if(!cls.contains("ended"))return;clearTimeout(sleepT);cls.remove("ended");hold=0;run(film(now).firstElementChild);if(full&&!lock)stayOn();wake()}
+function comeBack(){if(!cls.contains("ended"))return;clearTimeout(sleepT);cls.remove("ended");setFade(false);hold=0;run(film(now).firstElementChild);if(full&&!lock)stayOn();wake()}
 tim.onclick=()=>openMenu(menu.hidden);
 menu.onclick=e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.a){endsAt+=b.dataset.a*60000;menu.querySelectorAll("[data-m]").forEach(o=>o.setAttribute("aria-pressed",false));showLeft();return wake()} /* stays open, to tap again */
- if(b===off)stopTimer();else{menu.querySelectorAll("[data-m]").forEach(o=>o.setAttribute("aria-pressed",o===b));startTimer(b.dataset.m*60)}openMenu(false);if(e.detail===0)tim.focus()};
+ if(b===off){stopTimer();setFade(false)}else{menu.querySelectorAll("[data-m]").forEach(o=>o.setAttribute("aria-pressed",o===b));startTimer(b.dataset.m*60)}openMenu(false);if(e.detail===0)tim.focus()};
 end.onclick=comeBack;
 addEventListener("pointerdown",e=>{if(!menu.hidden&&!e.target.closest("#menu,#tim"))openMenu(false)});
 addEventListener("keydown",e=>{if(cls.contains("ended")){e.preventDefault();comeBack()}else if(e.key==="Escape"&&!menu.hidden){openMenu(false);tim.focus()}});
