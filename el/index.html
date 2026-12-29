@@ -27,6 +27,7 @@ svg .mark{fill:none;stroke:currentColor;stroke-width:5.6;stroke-linecap:round;st
 .film::after{transition:opacity .6s}
 .film[data-w=aurora]::after{background:radial-gradient(48% 30% at 50% 46%,rgba(6,8,18,.42),transparent),linear-gradient(rgba(6,8,18,.28),transparent 20%,transparent 66%,rgba(6,8,18,.8))}
 .film[data-w=sea]::after{background:radial-gradient(56% 34% at 50% 46%,rgba(44,32,88,.6),transparent),linear-gradient(rgba(34,30,78,.42),transparent 22%,transparent 62%,rgba(8,14,34,.8))}
+.film[data-w=shop]::after{background:radial-gradient(62% 36% at 50% 46%,rgba(70,30,52,.68),transparent),linear-gradient(rgba(70,34,58,.66),transparent 26%,transparent 58%,rgba(40,18,40,.84)),rgba(70,34,58,.14)}
 .rings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .rings circle{fill:none;stroke:var(--ivory);stroke-width:1.5}
 
@@ -40,9 +41,11 @@ svg .mark{fill:none;stroke:currentColor;stroke-width:5.6;stroke-linecap:round;st
 .title p{font-size:clamp(18px,1.7vw,23px);margin-top:16px}
 .title p+p{margin-top:2px}
 
-.dock{position:absolute;z-index:3;left:var(--gut);right:var(--gut);bottom:max(24px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px}
-.worlds{display:flex;gap:clamp(20px,3.4vw,52px)}
-.worlds button{font:400 clamp(22px,2.3vw,32px)/1.1 Italiana,serif;padding:12px 0;opacity:.72;white-space:nowrap;background:linear-gradient(var(--ivory),var(--ivory)) 0 calc(100% - 6px)/0 1.5px no-repeat;transition:background-size .7s,opacity .3s}
+.dock{position:absolute;z-index:3;left:var(--gut);right:var(--gut);bottom:max(24px,env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px}
+/* The names: a row that swipes or scrolls whenever it runs out of room. */
+.worlds{--l:0px;--r:0px;display:flex;gap:clamp(16px,2.2vw,52px);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent)}
+.worlds::-webkit-scrollbar{display:none}.worlds.l{--l:48px}.worlds.r{--r:48px}.worlds button{flex:none}
+.worlds button{font:400 clamp(20px,2.1vw,32px)/1.1 Italiana,serif;padding:12px 0;opacity:.72;white-space:nowrap;background:linear-gradient(var(--ivory),var(--ivory)) 0 calc(100% - 6px)/0 1.5px no-repeat;transition:background-size .7s,opacity .3s}
 .worlds button:hover{opacity:1}
 .worlds [aria-pressed=true]{opacity:1;background-size:100% 1.5px}
 .tools{display:flex;gap:8px;margin-right:-12px}
@@ -121,9 +124,8 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--ivory);te
  .home svg{width:50px;height:50px}.home span{font-size:19px}
  .dock{grid-template-columns:1fr;gap:4px;justify-items:center}
  /* Phones: a swipeable row, sized so three names fit and the next one shows at the edge. */
- .worlds{--l:0px;--r:0px;gap:5vw;width:auto;justify-self:stretch;margin:0 calc(var(--gut)*-1);padding:0 var(--gut);justify-content:safe center;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent)}
- .worlds::-webkit-scrollbar{display:none}.worlds.l{--l:48px}.worlds.r{--r:48px}
- .worlds button{flex:none;font-size:clamp(18px,5.9vw,26px)}
+ .worlds{gap:5vw;width:auto;justify-self:stretch;margin:0 calc(var(--gut)*-1);padding:0 var(--gut);justify-content:safe center}
+ .worlds button{font-size:clamp(18px,5.9vw,26px)}
  .tools{gap:16px;margin:0}.tools:has(.ask){gap:4px}
  .about{grid-template-columns:1fr}.about div{font-size:18px}
 }
@@ -132,8 +134,8 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--ivory);te
  .home{top:max(14px,env(safe-area-inset-top));grid-auto-flow:column;justify-content:center;align-items:center;gap:10px}
  .home svg{width:34px;height:34px}.home span{font-size:17px}
  .title{top:49%}.title h1{font-size:clamp(44px,19vh,96px)}.title p{font-size:clamp(16px,4.6vh,20px);margin-top:8px}.title p+p{margin-top:0}
- .dock{grid-template-columns:1fr auto;justify-items:start;align-items:center;left:max(var(--gut),env(safe-area-inset-left));right:max(var(--gut),env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom))}
- .worlds{width:auto;gap:clamp(18px,3.4vw,40px);justify-content:start;margin:0;padding:0;overflow:visible;-webkit-mask-image:none;mask-image:none}.worlds button{font-size:22px}.tools{gap:4px}
+ .dock{grid-template-columns:minmax(0,1fr) auto;justify-items:start;align-items:center;left:max(var(--gut),env(safe-area-inset-left));right:max(var(--gut),env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom))}
+ .worlds{width:auto;gap:clamp(18px,3.4vw,40px);justify-content:start;justify-self:start;max-width:100%;margin:0;padding:0}.worlds button{font-size:22px}.tools{gap:4px}
  .intro svg{width:min(200px,50vh)}
 }
 /* On screens wider than the picture, show the whole train window and carry the carriage wall out to the sides. */
@@ -144,7 +146,7 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--ivory);te
 @media (max-height:600px) and (min-width:540px) and (max-width:759px){.worlds{gap:14px}.worlds button{font-size:18px}#snd.ask span{max-width:0;opacity:0;margin:0}}
 /* Room for the timer on phones: the sound label gives way first. */
 @media (max-width:760px){.tools:has(.run) #snd span{max-width:0;opacity:0;margin:0}.tools:has(.run){gap:4px}}
-@media (max-width:380px){.tools:has(.ask){gap:0}}
+@media (max-width:380px){.tools:has(.ask){gap:0}#snd.ask span{font-size:15px;margin-left:7px}}
 @media (max-width:350px){#snd.ask span{max-width:0;opacity:0;margin:0}}
 @media (max-height:600px) and (min-width:540px) and (max-width:900px){#snd.ask span{max-width:0;opacity:0;margin:0}}
 @media (max-height:600px) and (min-width:540px) and (max-width:1000px){.tools:has(.run) #snd span{max-width:0;opacity:0;margin:0}}
@@ -173,11 +175,12 @@ footer .lang nav>*{padding:9px 14px;border-radius:8px;color:var(--mist)}footer .
  <div class="film" data-w="soft"><video muted loop playsinline preload="none" src="/emotifs/soft.mp4?v=3"></video></div>
  <div class="film" data-w="train"><video muted loop playsinline preload="none" src="/emotifs/train.mp4?v=3" data-hd="/emotifs/train-1080.mp4?v=4"></video></div>
  <div class="film" data-w="sea"><video muted loop playsinline preload="none" src="/emotifs/sea.mp4?v=5" data-hd="/emotifs/sea-1080.mp4?v=5" data-qhd="/emotifs/sea-1440.mp4?v=5" style="object-position:62% 50%"></video></div>
+ <div class="film" data-w="shop"><video muted loop playsinline preload="none" src="/emotifs/shop.mp4?v=4" data-hd="/emotifs/shop-1080.mp4?v=4"></video></div>
  <svg class="rings" aria-hidden="true"></svg>
  <div class="home" role="img" aria-label="Emotifs"><svg viewBox="42 42 116 116" aria-hidden="true"><g class="mark"><path d="M83.5 100H116.5A16.5 16.5 0 1 0 111.67 111.67"/><circle cx="100" cy="100" r="33"/><circle cx="100" cy="100" r="49.5"/></g></svg><span aria-hidden="true">EMOTIFS</span></div>
  <div class="title mist" aria-live="polite"><h1>Aurora</h1><p>Μια παγωμένη λίμνη το σούρουπο</p><p>8 ώρες, για βαθύ ύπνο</p></div>
  <div class="dock">
-  <div class="worlds" role="group" aria-label="Κόσμοι"><button data-w="aurora" aria-pressed="true">Aurora</button><button data-w="soft" aria-pressed="false">Soft Error</button><button data-w="train" aria-pressed="false">Night Train</button><button data-w="sea" aria-pressed="false">Second Sea</button></div>
+  <div class="worlds" role="group" aria-label="Κόσμοι"><button data-w="aurora" aria-pressed="true">Aurora</button><button data-w="soft" aria-pressed="false">Soft Error</button><button data-w="train" aria-pressed="false">Night Train</button><button data-w="sea" aria-pressed="false">Second Sea</button><button data-w="shop" aria-pressed="false">Window Dressing</button></div>
   <div class="tools"><div class="sound"><button id="snd" class="ask" aria-pressed="false" aria-label="Αναπαραγωγή με ήχο" title="Ενεργοποίηση ήχου"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5z"/><path class="on" d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M15.8 9.8l4.4 4.4M20.2 9.8l-4.4 4.4"/></svg><span aria-hidden="true">Αναπαραγωγή με ήχο</span></button><div id="vol"><input id="lvl" type="range" min="0" max="100" step="2" value="60" aria-label="Ένταση ήχου"></div></div><button id="tim" aria-expanded="false" aria-controls="menu" aria-label="Χρονοδιακόπτης" title="Ρύθμιση χρονοδιακόπτη"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.6 1.8M9.8 2.8h4.4"/></svg><span id="left"></span></button><div id="menu" role="group" aria-label="Χρονοδιακόπτης" hidden><p>Σβήσιμο μετά από</p><button data-m="15" aria-pressed="false">15 λεπ.</button><button data-m="30" aria-pressed="false">30 λεπ.</button><button data-m="60" aria-pressed="false">1 ώρα</button><button data-m="120" aria-pressed="false">2 ώρες</button><button data-m="180" aria-pressed="false">3 ώρες</button><button data-m="480" aria-pressed="false">8 ώρες</button><div id="adj" hidden><button data-a="-5" aria-label="Αφαίρεση 5 λεπτών">−5 λεπ.</button><span aria-hidden="true"></span><button data-a="5" aria-label="Προσθήκη 5 λεπτών">+5 λεπ.</button></div><button id="off" hidden>Ακύρωση χρονοδιακόπτη</button></div><button id="mov" aria-pressed="true" aria-label="Κινούμενη εικόνα" title="Παύση εικόνας"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M9 6v12M15 6v12"/><path class="off" d="M8 5.5v13l10.5-6.5z"/></svg></button><button id="scr" aria-pressed="false" aria-label="Πλήρης οθόνη" title="Πλήρης οθόνη"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="off" d="M4.5 9V4.5H9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15"/><path class="on" d="M9 4.5V9H4.5M19.5 9H15V4.5M15 19.5V15h4.5M4.5 15H9v4.5"/></svg></button></div>
  </div>
  <div class="end" role="status"><strong>Ο χρόνος τελείωσε</strong><span>Κάντε κλικ ή αγγίξτε για να επιστρέψετε</span></div>
@@ -188,7 +191,7 @@ footer .lang nav>*{padding:9px 14px;border-radius:8px;color:var(--mist)}footer .
 </main>
 <footer><span>© 2026 Emotifs</span><a href="/el/aporrito/">Απόρρητο</a><details class="lang"><summary aria-label="Γλώσσα: Ελληνικά">Ελληνικά</summary><nav aria-label="Γλώσσα"><a href="/" hreflang="en" lang="en">English</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/pt/" hreflang="pt" lang="pt">Português</a><a href="/it/" hreflang="it" lang="it">Italiano</a><span aria-current="true">Ελληνικά</span><a href="/ja/" hreflang="ja" lang="ja">日本語</a></nav></details></footer><script>{const d=document.querySelector(".lang");addEventListener("pointerdown",e=>{if(!d.contains(e.target))d.open=false});addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=false;d.firstElementChild.focus()}})}</script>
 <script>
-const W={aurora:["Aurora","Μια παγωμένη λίμνη το σούρουπο","8 ώρες, για βαθύ ύπνο"],soft:["Soft Error","Λουλούδια σε μια μνήμη που σβήνει","3 ώρες, για συγκέντρωση όλες τις ώρες"],train:["Night Train","Το Τόκιο στη βροχή","3 ώρες, για μελέτη και χαλάρωση"],sea:["Second Sea","Μια ήσυχη παλίρροια σε έναν άλλο κόσμο","3 ώρες, για συγκέντρωση και ονειροπόληση"]};
+const W={aurora:["Aurora","Μια παγωμένη λίμνη το σούρουπο","8 ώρες, για βαθύ ύπνο"],soft:["Soft Error","Λουλούδια σε μια μνήμη που σβήνει","3 ώρες, για συγκέντρωση όλες τις ώρες"],train:["Night Train","Το Τόκιο στη βροχή","3 ώρες, για μελέτη και χαλάρωση"],sea:["Second Sea","Μια ήσυχη παλίρροια σε έναν άλλο κόσμο","3 ώρες, για συγκέντρωση και ονειροπόληση"],shop:["Window Dressing","Οι κούκλες της βιτρίνας ονειρεύονται","3 ώρες, για δουλειά και περιπλάνηση του νου"]};
 const $=s=>document.querySelector(s),stage=$(".stage"),title=$(".title"),rings=$(".rings"),snd=$("#snd"),mov=$("#mov");
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 let now=null,z=0,moving=!calm,sound=false,turn=0;
@@ -201,7 +204,7 @@ function tip(b,on,t){b.setAttribute("aria-pressed",on);b.title=t}
 function label(){tip(mov,moving,moving?"Παύση εικόνας":"Συνέχεια εικόνας");tip(snd,sound,sound?"Απενεργοποίηση ήχου":"Ενεργοποίηση ήχου")}
 /* Music: each file is a true loop of LOOP seconds, with one second of its own end before it and of its own start after it.
    The repeat happens inside that overlap, so there is no gap whatever padding the MP3 decoder leaves. */
-const LOOP={aurora:120,soft:120,train:120,sea:60},LEAD=1;let ac,master,dim,song=null,ask=0,tune={};
+const LOOP={aurora:120,soft:120,train:120,sea:60,shop:120},LEAD=1;let ac,master,dim,song=null,ask=0,tune={};
 function load(w){if(tune.w!==w)tune={w,buf:fetch("/emotifs/"+w+".mp3?v=6").then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(b=>ac.decodeAudioData(b))};return tune.buf}
 function quiet(sec){ask++;if(!song)return;const {src,vol,from}=song,t=ac.currentTime;song=null;vol.gain.cancelScheduledValues(0);vol.gain.setValueAtTime(Math.min(1,(t-from)/2.5),t);vol.gain.linearRampToValueAtTime(0,t+sec);src.stop(t+sec+.05);
  setTimeout(()=>{if(!sound)ac.suspend()},sec*1000+200)}
@@ -230,7 +233,7 @@ function show(w,x,y){
  })(t0)}
 /* Swipeable names: fade whichever side has more, and bring the chosen name into view. */
 const row=$(".worlds"),more=()=>{row.classList.toggle("l",row.scrollLeft>4);row.classList.toggle("r",row.scrollWidth-row.clientWidth-row.scrollLeft>4)};
-function bringIn(){const b=row.querySelector("[aria-pressed=true]");if(b&&row.scrollWidth>row.clientWidth+4)row.scrollTo({left:b.offsetLeft-row.offsetLeft-(row.clientWidth-b.offsetWidth)/2,behavior:calm?"auto":"smooth"})}
+function bringIn(){const b=row.querySelector("[aria-pressed=true]");if(b&&row.scrollWidth>row.clientWidth)row.scrollTo({left:b.offsetLeft-row.offsetLeft-(row.clientWidth-b.offsetWidth)/2,behavior:calm?"auto":"smooth"})}
 row.addEventListener("scroll",()=>{more();if(!cls.contains("idle"))wake()},{passive:true});addEventListener("resize",more);if(document.fonts)document.fonts.ready.then(more);more();
 document.querySelectorAll(".worlds button").forEach(b=>b.onclick=e=>{const s=stage.getBoundingClientRect(),q=b.getBoundingClientRect();show(b.dataset.w,(e.detail?e.clientX:q.left+q.width/2)-s.left,(e.detail?e.clientY:q.top)-s.top)});
 snd.onclick=e=>{snd.classList.remove("ask");snd.setAttribute("aria-label","Ήχος");
