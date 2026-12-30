@@ -186,12 +186,12 @@ footer .lang nav>*{padding:9px 14px;border-radius:8px;color:var(--mist)}footer .
 <body class="opening">
 <main>
 <section class="stage" aria-label="Choisir un monde">
- <div class="film" data-w="aurora"><video muted loop playsinline preload="none" poster="/emotifs/aurora.jpg?v=4" src="/emotifs/aurora.mp4?v=4" data-hd="/emotifs/aurora-1080.mp4?v=4" style="object-position:75% 50%"></video></div>
- <div class="film" data-w="soft"><video muted loop playsinline preload="none" src="/emotifs/soft.mp4?v=5" data-hd="/emotifs/soft-1080.mp4?v=5" data-qhd="/emotifs/soft-1440.mp4?v=5"></video></div>
+ <div class="film" data-w="aurora"><video muted loop playsinline preload="none" poster="/emotifs/aurora.jpg?v=4" src="/emotifs/aurora.mp4?v=4" data-hd="/emotifs/aurora-1080.mp4?v=4" style="object-position:75% 50%" data-tall="/emotifs/aurora-tall.mp4?v=1"></video></div>
+ <div class="film" data-w="soft"><video muted loop playsinline preload="none" src="/emotifs/soft.mp4?v=5" data-hd="/emotifs/soft-1080.mp4?v=5" data-qhd="/emotifs/soft-1440.mp4?v=5" data-tall="/emotifs/soft-tall.mp4?v=1"></video></div>
  <div class="film" data-w="train"><video muted loop playsinline preload="none" src="/emotifs/train.mp4?v=3" data-hd="/emotifs/train-1080.mp4?v=4"></video></div>
- <div class="film" data-w="sea"><video muted loop playsinline preload="none" src="/emotifs/sea.mp4?v=5" data-hd="/emotifs/sea-1080.mp4?v=6" data-qhd="/emotifs/sea-1440.mp4?v=6" style="object-position:62% 50%"></video></div>
+ <div class="film" data-w="sea"><video muted loop playsinline preload="none" src="/emotifs/sea.mp4?v=5" data-hd="/emotifs/sea-1080.mp4?v=6" data-qhd="/emotifs/sea-1440.mp4?v=6" style="object-position:62% 50%" data-tall="/emotifs/sea-tall.mp4?v=1"></video></div>
  <div class="film" data-w="shop"><video muted loop playsinline preload="none" src="/emotifs/shop.mp4?v=4" data-hd="/emotifs/shop-1080.mp4?v=4"></video></div>
- <div class="film" data-w="cafe"><video muted loop playsinline preload="none" src="/emotifs/cafe.mp4?v=2" data-hd="/emotifs/cafe-1080.mp4?v=2" data-qhd="/emotifs/cafe-1440.mp4?v=2" style="object-position:39% 15%"></video></div>
+ <div class="film" data-w="cafe"><video muted loop playsinline preload="none" src="/emotifs/cafe.mp4?v=2" data-hd="/emotifs/cafe-1080.mp4?v=2" data-qhd="/emotifs/cafe-1440.mp4?v=2" style="object-position:39% 15%" data-tall="/emotifs/cafe-tall.mp4?v=1"></video></div>
  <svg class="rings" aria-hidden="true"></svg>
  <svg class="wait" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="100"/><circle r="100"/><circle r="100"/></svg>
  <div class="home" role="img" aria-label="Emotifs"><svg viewBox="42 42 116 116" aria-hidden="true"><g class="mark"><path d="M83.5 100H116.5A16.5 16.5 0 1 0 111.67 111.67"/><circle cx="100" cy="100" r="33"/><circle cx="100" cy="100" r="49.5"/></g></svg><span aria-hidden="true">EMOTIFS</span></div>
@@ -215,11 +215,18 @@ let now=null,z=0,moving=!calm,sound=false,turn=0;
 const film=w=>$(`.film[data-w=${w}]`);
 /* Large computer screens get the sharpest loop that exists, other computers and tablets the 1080 one; phones and data savers keep the light one. If a loop fails, the next lighter one plays. */
 const net=navigator.connection||{},big=Math.min(screen.width,screen.height)>=700&&!net.saveData,huge=big&&screen.width*devicePixelRatio>=2400&&matchMedia("(pointer:fine)").matches;
-document.querySelectorAll(".film video").forEach(v=>{const d=v.dataset;v.steps=[huge&&d.qhd,big&&d.hd,v.getAttribute("src")].filter(Boolean);
+/* A phone held upright plays the tall loop, where the camera glides across the scene; turned sideways it plays the wide one. Worlds without a tall loop keep the wide one. */
+const phone=matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<700,held=matchMedia("(orientation:portrait)"),tall=v=>phone&&held.matches&&!!v.dataset.tall;
+const pic=(w,t)=>"/emotifs/"+w+(t?"-tall.jpg?v=1":".jpg?v="+(w==="sea"?6:w==="soft"||w==="cafe"?5:4));
+function frame(w){const v=film(w).firstElementChild,t=tall(v),p=pic(w,t);v.style.objectPosition=t?"":v.at;v.poster=p;if(w!=="train")film(w).style.background=`url(${p}) ${v.style.objectPosition||"50% 50%"}/cover`; /* browsers drop the poster before the first frame is ready */
+ if(phone&&v.dataset.tall)new Image().src=pic(w,!t)} /* the other still is ready before the phone turns */
+if(phone)held.addEventListener("change",()=>{for(const w in W){const v=film(w).firstElementChild,d=v.dataset;if(!d.tall)continue;
+ v.parentNode.querySelectorAll("canvas").forEach(c=>c.remove());v.steps=tall(v)?[d.tall,v.wide]:[v.wide];v.src=v.steps[0];if(w===now){frame(w);run(v)}}});
+document.querySelectorAll(".film video").forEach(v=>{const d=v.dataset;v.at=v.style.objectPosition;v.wide=v.getAttribute("src");v.steps=[tall(v)&&d.tall,huge&&d.qhd,big&&d.hd,v.wide].filter(Boolean);
  v.addEventListener("error",()=>lighter(v));v.addEventListener("waiting",()=>lag(v));["playing","pause"].forEach(n=>v.addEventListener(n,()=>{if(v===cur())ease()}));
  if(v.steps.length>1)v.src=v.steps[0]});
 function cur(){return now&&film(now).firstElementChild}
-function run(v){if(!moving)return;if(v===cur()){ease();if(v.readyState<3)lag(v)}v.play().catch(e=>{if(e.name==="AbortError"||(e.name==="NotSupportedError"&&v.steps.length>1))return;moving=false;ease();label()})}
+function run(v){if(!moving)return;if(v===cur()){ease();if(v.readyState<3)lag(v)}const at=v.steps[0];v.play().catch(e=>{if(e.name==="AbortError"||at!==v.steps[0]||(e.name==="NotSupportedError"&&v.steps.length>1))return;moving=false;ease();label()})}
 /* Slow connections: rings appear if the picture has not moved for 2.5 seconds. If it has not moved for 8, or playback falls about 4 seconds behind, the next lighter loop comes in. */
 const drops=$(".wait");let late=null,lateT=[],behind=0,seen={},goT;
 function lag(v){if(!moving||v!==cur()||late===v)return;ease();late=v;const on=(ms,f)=>lateT.push(setTimeout(()=>{if(!document.hidden)f()},ms));
@@ -231,12 +238,12 @@ setInterval(()=>{const v=cur(),at=performance.now(),t=v?v.currentTime:0,dt=(at-s
  if(v!==seen.v)behind=0;else if(v&&moving&&!v.paused&&!document.hidden&&v.played.length&&dt<2&&dv>=0){behind=Math.max(0,behind+dt*.9-dv);if(behind>4)slower(v)}
  seen={v,at,t}},1000);
 /* Every other loop steps down to the same size, so the next world does not have to find out again. */
-function slower(v){behind=0;if(!lighter(v))return;for(const k in W){const o=film(k).firstElementChild;if(o!==v&&o.steps.length>v.steps.length){o.steps=o.steps.slice(-v.steps.length);o.src=o.steps[0]}}}
+function slower(v){behind=0;if(tall(v)||!lighter(v))return; /* the tall loop is as light as the wide one */for(const k in W){const o=film(k).firstElementChild;if(o!==v&&o.steps.length>v.steps.length){o.steps=o.steps.slice(-v.steps.length);o.src=o.steps[0]}}}
 /* The last picture is held on a canvas while the lighter loop loads from its start, then dissolves into it. Starting partway would mean downloading everything before that point first. */
 function lighter(v){if(v.steps.length<2)return false;const f=v.parentNode;
  if(v===cur()&&v.readyState>1&&v.currentTime&&!f.querySelector("canvas")){const c=document.createElement("canvas"),k=Math.min(1,1920/v.videoWidth);c.width=v.videoWidth*k;c.height=v.videoHeight*k;c.style.objectPosition=v.style.objectPosition;c.getContext("2d").drawImage(v,0,0,c.width,c.height);v.after(c);
   v.addEventListener("playing",()=>{c.style.opacity=0;setTimeout(()=>c.remove(),2500)},{once:true})}
- v.steps.shift();v.src=v.steps[0];
+ v.steps.shift();v.src=v.steps[0];if(tall(v)){delete v.dataset.tall;if(v===cur())frame(now)}
  if(v===cur()){const on=drops.classList.contains("on");run(v);if(on)ripple(true)}return true}
 function tip(b,on,t){b.setAttribute("aria-pressed",on);b.title=t}
 function label(){tip(mov,moving,moving?"Mettre l’image en pause":"Relancer l’image");tip(snd,sound,sound?"Couper le son":"Activer le son")}
@@ -257,7 +264,7 @@ function show(w,x,y){
  if(w===now)return;hold=performance.now()+5500;wake(); /* time to read the new title */
  const id=++turn,old=now,f=film(w),v=f.firstElementChild;now=w;
  document.querySelectorAll(".worlds button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===w));bringIn();
- const pic="/emotifs/"+w+".jpg?v="+(w==="sea"?6:w==="soft"||w==="cafe"?5:4);v.poster=pic;if(w!=="train")f.style.background=`url(${pic}) ${v.style.objectPosition||"50% 50%"}/cover`; /* browsers drop the poster before the first frame is ready */f.style.zIndex=0;if(old)film(old).style.zIndex=-1;run(v);if(sound)play();
+ frame(w);f.style.zIndex=0;if(old)film(old).style.zIndex=-1;run(v);if(sound)play();
  stage.style.isolation="isolate";
  title.classList.add("mist");
  setTimeout(()=>{if(id!==turn)return;const e=title.children;W[w].forEach((t,i)=>e[i].textContent=t);title.classList.remove("mist")},old?650:900);
