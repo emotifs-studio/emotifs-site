@@ -191,7 +191,7 @@ footer .lang nav>*{padding:9px 14px;border-radius:8px;color:var(--mist)}footer .
  <div class="film" data-w="train"><video muted loop playsinline preload="none" src="/emotifs/train.mp4?v=3" data-hd="/emotifs/train-1080.mp4?v=4"></video></div>
  <div class="film" data-w="sea"><video muted loop playsinline preload="none" src="/emotifs/sea.mp4?v=5" data-hd="/emotifs/sea-1080.mp4?v=6" data-qhd="/emotifs/sea-1440.mp4?v=6" style="object-position:62% 50%"></video></div>
  <div class="film" data-w="shop"><video muted loop playsinline preload="none" src="/emotifs/shop.mp4?v=4" data-hd="/emotifs/shop-1080.mp4?v=4"></video></div>
- <div class="film" data-w="cafe"><video muted loop playsinline preload="none" src="/emotifs/cafe.mp4?v=1" data-hd="/emotifs/cafe-1080.mp4?v=1" data-qhd="/emotifs/cafe-1440.mp4?v=1"></video></div>
+ <div class="film" data-w="cafe"><video muted loop playsinline preload="none" src="/emotifs/cafe.mp4?v=2" data-hd="/emotifs/cafe-1080.mp4?v=2" data-qhd="/emotifs/cafe-1440.mp4?v=2" style="object-position:39% 15%"></video></div>
  <svg class="rings" aria-hidden="true"></svg>
  <svg class="wait" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="100"/><circle r="100"/><circle r="100"/></svg>
  <div class="home" role="img" aria-label="Emotifs"><svg viewBox="42 42 116 116" aria-hidden="true"><g class="mark"><path d="M83.5 100H116.5A16.5 16.5 0 1 0 111.67 111.67"/><circle cx="100" cy="100" r="33"/><circle cx="100" cy="100" r="49.5"/></g></svg><span aria-hidden="true">EMOTIFS</span></div>
@@ -257,7 +257,7 @@ function show(w,x,y){
  if(w===now)return;hold=performance.now()+5500;wake(); /* time to read the new title */
  const id=++turn,old=now,f=film(w),v=f.firstElementChild;now=w;
  document.querySelectorAll(".worlds button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===w));bringIn();
- const pic="/emotifs/"+w+".jpg?v="+(w==="sea"?6:w==="soft"?5:4);v.poster=pic;if(w!=="train")f.style.background=`url(${pic}) ${v.style.objectPosition||"50% 50%"}/cover`; /* browsers drop the poster before the first frame is ready */f.style.zIndex=0;if(old)film(old).style.zIndex=-1;run(v);if(sound)play();
+ const pic="/emotifs/"+w+".jpg?v="+(w==="sea"?6:w==="soft"||w==="cafe"?5:4);v.poster=pic;if(w!=="train")f.style.background=`url(${pic}) ${v.style.objectPosition||"50% 50%"}/cover`; /* browsers drop the poster before the first frame is ready */f.style.zIndex=0;if(old)film(old).style.zIndex=-1;run(v);if(sound)play();
  stage.style.isolation="isolate";
  title.classList.add("mist");
  setTimeout(()=>{if(id!==turn)return;const e=title.children;W[w].forEach((t,i)=>e[i].textContent=t);title.classList.remove("mist")},old?650:900);
