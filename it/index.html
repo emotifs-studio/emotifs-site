@@ -151,7 +151,7 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--ivory);te
 }
 /* On screens wider than the picture, show the whole train window and carry the carriage wall out to the sides. */
 @media (min-aspect-ratio:16/9){
- .film[data-w=train]{background:url(/emotifs/train.jpg?v=4) 50%/contain no-repeat,linear-gradient(#4e4538,#4e4636,#4c4434,#4a4134,#483f32,#463e30,#443c2f,#433b2e,#413a2d,#40382d,#3e362b,#3e352a,#3d352a,#3c3429,#3b3328,#3b3328,#3a3228) 0 0/50.1% 100% no-repeat,linear-gradient(#40382e,#3e362c,#3f372c,#3e362c,#3d352b,#3d342a,#3c342a,#3c332a,#3a3228,#393127,#383026,#372f26,#362f26,#352e26,#352e26,#352e25,#352e25) 100% 0/50% 100% no-repeat}
+ .film[data-w=train]{background:url(/emotifs/train.jpg?v=5) 50%/contain no-repeat,linear-gradient(#4e4534,#4b4533,#4a4531,#493f31,#463d30,#423c2e,#413b2f,#42382e,#40362c,#3c362a,#3b352a,#3b342a,#3a3329,#393226,#373125,#363125,#383124) 0 0/50.1% 100% no-repeat,linear-gradient(#3c3429,#3c3427,#3b3529,#3b3527,#3b3326,#3a3225,#393124,#393124,#383023,#372f22,#352d22,#342e22,#332d22,#332c24,#332c24,#332c24,#332b22) 100% 0/50% 100% no-repeat}
  .film[data-w=train] video{object-fit:contain}
 }
 @media (max-height:600px) and (min-width:540px) and (max-width:759px){.worlds{gap:14px}.worlds button{font-size:18px}#snd.ask span{max-width:0;opacity:0;margin:0}}
@@ -188,7 +188,7 @@ footer .lang nav>*{padding:9px 14px;border-radius:8px;color:var(--mist)}footer .
 <section class="stage" aria-label="Scegli un mondo">
  <div class="film" data-w="aurora"><video muted loop playsinline preload="none" poster="/emotifs/aurora.jpg?v=4" src="/emotifs/aurora.mp4?v=4" data-hd="/emotifs/aurora-1080.mp4?v=4" style="object-position:75% 50%" data-tall="/emotifs/aurora-tall.mp4?v=2"></video></div>
  <div class="film" data-w="soft"><video muted loop playsinline preload="none" src="/emotifs/soft.mp4?v=5" data-hd="/emotifs/soft-1080.mp4?v=5" data-qhd="/emotifs/soft-1440.mp4?v=5" data-tall="/emotifs/soft-tall.mp4?v=1"></video></div>
- <div class="film" data-w="train"><video muted loop playsinline preload="none" src="/emotifs/train.mp4?v=3" data-hd="/emotifs/train-1080.mp4?v=4"></video></div>
+ <div class="film" data-w="train"><video muted loop playsinline preload="none" src="/emotifs/train.mp4?v=5" data-hd="/emotifs/train-1080.mp4?v=5" data-qhd="/emotifs/train-1440.mp4?v=5" data-tall="/emotifs/train-tall.mp4?v=1"></video></div>
  <div class="film" data-w="sea"><video muted loop playsinline preload="none" src="/emotifs/sea.mp4?v=5" data-hd="/emotifs/sea-1080.mp4?v=6" data-qhd="/emotifs/sea-1440.mp4?v=6" style="object-position:62% 50%" data-tall="/emotifs/sea-tall.mp4?v=2"></video></div>
  <div class="film" data-w="shop"><video muted loop playsinline preload="none" src="/emotifs/shop.mp4?v=4" data-hd="/emotifs/shop-1080.mp4?v=4"></video></div>
  <div class="film" data-w="cafe"><video muted loop playsinline preload="none" src="/emotifs/cafe.mp4?v=2" data-hd="/emotifs/cafe-1080.mp4?v=2" data-qhd="/emotifs/cafe-1440.mp4?v=2" style="object-position:39% 15%" data-tall="/emotifs/cafe-tall.mp4?v=2"></video></div>
@@ -217,8 +217,8 @@ const film=w=>$(`.film[data-w=${w}]`);
 const net=navigator.connection||{},big=Math.min(screen.width,screen.height)>=700&&!net.saveData,huge=big&&screen.width*devicePixelRatio>=2400&&matchMedia("(pointer:fine)").matches;
 /* A phone held upright plays the tall loop, where the camera glides across the scene; turned sideways it plays the wide one. Worlds without a tall loop keep the wide one. */
 const phone=matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<700,held=matchMedia("(orientation:portrait)"),tall=v=>phone&&held.matches&&!!v.dataset.tall;
-const pic=(w,t)=>"/emotifs/"+w+(t?"-tall.jpg?v="+(w==="soft"?1:2):".jpg?v="+(w==="sea"?6:w==="soft"||w==="cafe"?5:4));
-function frame(w){const v=film(w).firstElementChild,t=tall(v),p=pic(w,t);v.style.objectPosition=t?"":v.at;v.poster=p;if(w!=="train")film(w).style.background=`url(${p}) ${v.style.objectPosition||"50% 50%"}/cover`; /* browsers drop the poster before the first frame is ready */
+const pic=(w,t)=>"/emotifs/"+w+(t?"-tall.jpg?v="+(w==="soft"||w==="train"?1:2):".jpg?v="+(w==="sea"?6:w==="soft"||w==="cafe"||w==="train"?5:4));
+function frame(w){const v=film(w).firstElementChild,t=tall(v),p=pic(w,t);v.style.objectPosition=t?"":v.at;v.poster=p;film(w).style.background=w==="train"&&!t?"":`url(${p}) ${v.style.objectPosition||"50% 50%"}/cover`; /* browsers drop the poster before the first frame is ready */
  if(phone&&v.dataset.tall)new Image().src=pic(w,!t)} /* the other still is ready before the phone turns */
 if(phone)held.addEventListener("change",()=>{for(const w in W){const v=film(w).firstElementChild,d=v.dataset;if(!d.tall)continue;
  v.parentNode.querySelectorAll("canvas").forEach(c=>c.remove());v.steps=tall(v)?[d.tall,v.wide]:[v.wide];v.src=v.steps[0];if(w===now){frame(w);run(v)}}});
